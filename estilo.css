@@ -1,0 +1,131 @@
+/* As decisões estão em ESTILO.md. O amarelo só marca o que o Recaptio marcou. */
+:root{
+--ground:#e6e9e3;--ink:#1a2e42;--green:#0d6f69;--booked:#f0b81c;--light:#f4f5ef;--rule:#b9c1ba;--quiet:#4b5a66;
+--sign:"DIN Condensed","Bahnschrift Condensed",Bahnschrift,"Roboto Condensed","Arial Narrow",sans-serif-condensed,sans-serif;
+--read:Charter,"Bitstream Charter","Sitka Text",Cambria,"Noto Serif",serif;
+--plain:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+--rail:clamp(64px,9vw,136px);--edge:max(clamp(18px,3.4vw,52px),calc(50vw - 780px));
+font-family:var(--read);font-size:19px;line-height:1.6;color:var(--ink);background:var(--ground)}
+*{box-sizing:border-box;border-radius:0}
+html{scroll-padding-top:20px}
+body,h1,h2,p,dl,dd,ol{margin:0}
+ol{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,dt,time,.hour,.said,summary{font-family:var(--sign);font-stretch:75%;font-weight:600;letter-spacing:-.005em}
+h2{font-size:clamp(40px,5.4vw,78px);line-height:1;text-wrap:balance}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:var(--ink);color:var(--light);padding:10px 16px;z-index:3}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px var(--edge) 0}
+.top img{height:36px;width:auto}
+.top nav{display:flex;gap:clamp(14px,2.4vw,36px)}
+.top nav a,footer a{font-size:17px;padding:10px 0;text-decoration-thickness:1px}
+
+/* Topo: a frase, a agenda e a conversa que a preenche. */
+.hero{padding:clamp(22px,2.4vw,38px) var(--edge) clamp(60px,8vw,110px)}
+h1{font-size:clamp(50px,7.8vw,122px);line-height:.94;letter-spacing:-.015em}
+h1 span{display:block}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,430px);gap:clamp(24px,4vw,64px);margin-top:clamp(24px,3vw,44px);align-items:start}
+.lead{font-size:clamp(20px,1.7vw,24px);line-height:1.45;max-width:34em;margin-bottom:26px}
+.sheet{display:grid;grid-template-columns:54px repeat(var(--people,3),minmax(0,1fr));font-family:var(--sign);font-stretch:75%}
+.sheet h3{grid-column:1/-1;margin:0 0 8px;font-size:22px;font-weight:600}
+.sheet h3::first-letter{text-transform:uppercase}
+.sheet b{font-weight:600;font-size:18px;padding:0 0 6px 8px;border-bottom:2px solid var(--ink)}
+.lines,.lane{position:relative;height:calc(var(--span)*var(--minute,.82px))}
+.lines{grid-column:1/-1;grid-row:3}
+.lines span{position:absolute;left:0;right:0;border-top:1px solid var(--rule);font-size:15px;line-height:1.5;color:var(--quiet)}
+.lane{grid-row:3;border-inline-start:1px solid var(--rule)}
+.busy{position:absolute;inset-inline:5px;background:var(--ink);color:var(--light);font-size:16px;line-height:1.15;padding:3px 8px;overflow:hidden;white-space:pre-line}
+.pause{position:absolute;inset-inline:0;background:#d6dbd3}
+.busy.mine{background:var(--booked);color:var(--ink);font-weight:600}
+.busy.maybe{background:none;color:var(--ink);outline:2px dashed var(--ink);outline-offset:-2px}
+.key{font-size:16px;margin-top:14px;display:flex;gap:10px;align-items:center;color:var(--quiet)}
+.key i{width:22px;height:14px;background:var(--booked)}
+.phone{background:var(--light);border:2px solid var(--ink)}
+.phone h2{font-size:25px;line-height:1.2;padding:13px 18px;background:var(--ink);color:var(--light)}
+.talk{height:min(520px,66vh);overflow:auto;overscroll-behavior:contain;padding:16px;font:16px/1.42 var(--plain);display:flex;flex-direction:column;gap:10px}
+.msg{white-space:pre-line;max-width:88%;padding:10px 13px;background:var(--ground);align-self:flex-start;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--ink);color:var(--light)}
+.options{display:flex;flex-wrap:wrap;gap:8px}
+.options button,.options input{font:600 16px/1.2 var(--plain);min-height:46px;padding:8px 14px;border:2px solid var(--ink);background:var(--light);color:var(--ink)}
+.options button{cursor:pointer}
+.options button:hover,.options .go{background:var(--ink);color:var(--light)}
+.options form{display:flex;gap:8px;width:100%}
+.options input{flex:1;min-width:0;font-weight:400}
+.fine{font-size:15px;line-height:1.45;padding:12px 18px;border-top:1px solid var(--rule);color:var(--quiet)}
+
+/* O dia: cada mensagem à sua hora e na sua coluna, como numa agenda. */
+.day h2{max-width:13em;padding:0 var(--edge) clamp(34px,5vw,70px)}
+.day li{display:grid;grid-template-columns:var(--rail) repeat(10,minmax(0,1fr));border-top:1px solid var(--rule);padding:0 var(--edge)}
+.day time{font-size:clamp(24px,2.6vw,36px);line-height:1;padding-top:14px}
+.day li>div{grid-column:calc(var(--at) + 1)/span 5;background:var(--ink);color:var(--light);padding:18px 24px 24px;margin-bottom:clamp(20px,3vw,44px)}
+.said{font-size:clamp(28px,3vw,42px);line-height:1.05;margin-bottom:12px}
+.day .night{background:var(--ink);color:var(--light);border:0;padding-block:0 clamp(60px,8vw,110px);margin-top:clamp(20px,3vw,44px)}
+.day .night>div{grid-column-end:span 8;background:var(--booked);color:var(--ink);margin:0;padding:26px 34px 44px}
+.night .said{font-size:clamp(38px,5.4vw,80px)}
+
+/* O painel: capturas verdadeiras, grandes. */
+.panel{background:var(--green);color:var(--light);padding:clamp(60px,8vw,120px) 0 clamp(60px,8vw,120px) var(--edge)}
+.panel h2{max-width:10em;padding-right:var(--edge)}
+.panel>img{width:100%;margin-top:clamp(30px,4vw,60px)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);padding-top:clamp(36px,5vw,76px);align-items:start}
+.split dt{font-size:29px;line-height:1.15}
+.split dd{margin:4px 0 26px;max-width:27em}
+
+/* Os limites: texto grande, sem caixas. */
+.limits{padding:clamp(70px,10vw,150px) var(--edge)}
+.limits h2{font-size:clamp(28px,2.6vw,38px);margin-bottom:26px}
+.limits div{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:8px clamp(24px,4vw,64px);align-items:end;padding:14px 0 18px;border-top:2px solid var(--ink)}
+.limits dt{font-size:clamp(36px,5.2vw,76px);line-height:.98;text-wrap:balance}
+.limits dd{max-width:26em;padding-bottom:4px}
+
+.ask{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);padding:0 var(--edge) clamp(70px,9vw,130px);align-items:start}
+.ask h2{font-size:clamp(34px,3.6vw,52px)}
+summary{font-size:27px;line-height:1.2;padding:15px 0;cursor:pointer;border-top:1px solid var(--rule)}
+details p{max-width:36em;padding:0 0 22px 22px}
+
+/* O último espaço da agenda. */
+.free{background:var(--booked);display:grid;grid-template-columns:var(--rail) minmax(0,1fr);padding:26px var(--edge) clamp(50px,7vw,100px)}
+.free .hour{font-size:clamp(22px,2.4vw,34px);line-height:1.1}
+.free h2{font-size:clamp(46px,8vw,124px);line-height:.94;max-width:9em}
+.free div>p{font-size:22px;max-width:30em;margin-top:24px}
+.free .reach{display:flex;flex-wrap:wrap;gap:8px 40px;max-width:none;font-family:var(--sign);font-stretch:75%;font-weight:600;font-size:29px;overflow-wrap:anywhere}
+.free .reach a{display:inline-block;padding:6px 0}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;padding:24px var(--edge) 34px;font-size:16px}
+footer nav{display:flex;gap:26px}
+
+.legal{max-width:43em;padding:30px var(--edge) 80px}
+.legal h1{font-size:clamp(40px,6vw,72px);margin:30px 0 20px}
+.legal p+p{margin-top:10px}
+.legal h2{font-size:30px;margin:34px 0 8px}
+
+@media(max-width:860px){
+:root{font-size:18px}
+.demo,.split,.ask{grid-template-columns:minmax(0,1fr)}
+.book{display:contents}
+.lead{order:-2;margin:0}
+.phone{order:-1}
+.sheet{--minute:.72px}
+.key{margin-top:0}
+.split dl{padding-right:var(--edge)}
+.panel img{height:min(88vw,430px);object-fit:cover;object-position:0 0}
+.split img{object-position:44% 0}
+.day li{grid-template-columns:var(--rail) repeat(6,minmax(0,1fr))}
+.day li>div{grid-column:2/-1;margin-inline-start:calc((var(--at) - 1)*9px);padding:14px 18px 18px}
+.day .night>div{grid-column:1/-1;margin:14px 0 0;padding:20px 20px 30px}
+.limits div{grid-template-columns:minmax(0,1fr)}
+.free{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media(max-width:520px){
+.top{flex-direction:column;align-items:flex-start;gap:4px}
+.top nav{width:100%;justify-content:space-between;gap:0}
+.top nav a{font-size:16px}
+.busy{font-size:14px;padding:2px 5px;inset-inline:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.busy.enter{animation:enter .5s ease-out}
+@keyframes enter{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recaptio: marcações pelo WhatsApp para salões e barbearias</title>
+<meta name="description" content="O Recaptio responde no WhatsApp do salão, mostra as horas livres e marca quando o cliente confirma. Experimente a conversa nesta página.">
+<meta name="theme-color" content="#e6e9e3">
+<link rel="icon" href="icone.png"><link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<header class="top">
+<a href="#conteudo" aria-label="Recaptio, início da página"><img src="logo.png" width="309" height="72" alt="Recaptio"></a>
+<nav aria-label="Página"><a href="#dia">Um dia</a><a href="#painel">O painel</a><a href="#perguntas">Perguntas</a><a href="#contacto">Contacto</a></nav>
+</header>
+
+<main id="conteudo">
+<section class="hero">
+<h1>O cliente escreve. <span>A marcação entra na agenda.</span></h1>
+<div class="demo" id="experimentar">
+<div class="book">
+<p class="lead">O Recaptio responde no WhatsApp do salão, mostra as horas livres e marca quando o cliente confirma.</p>
+<div class="sheet" id="sheet" aria-live="polite"></div>
+<p class="key"><i></i>A sua marcação, feita na conversa</p>
+</div>
+<div class="phone">
+<h2 id="phoneTitle">Experimente: faça uma marcação</h2>
+<div class="talk" id="talk" role="log" aria-labelledby="phoneTitle" tabindex="0"><noscript><p class="msg">A demonstração precisa de JavaScript. O resto da página funciona sem ele.</p></noscript></div>
+<p class="fine">Salão, preços e marcações de exemplo. As mensagens são as mesmas que o Recaptio envia no WhatsApp. O nome que escrever não sai desta página.</p>
+</div>
+</div>
+</section>
+
+<section class="day" id="dia" aria-labelledby="diaTitle">
+<h2 id="diaTitle">Um dia de mensagens, com as mãos ocupadas</h2>
+<ol>
+<li style="--at:1"><time>10:20</time><div><p class="said">Quanto custa a manicure?</p><p>O Recaptio mostra a lista de preços que o salão definiu. Ninguém larga a tesoura.</p></div></li>
+<li style="--at:4"><time>11:45</time><div><p class="said">Quero corte e manicure</p><p>Junta os dois na mesma visita, um a seguir ao outro, cada um com o profissional certo.</p></div></li>
+<li style="--at:2"><time>16:10</time><div><p class="said">Preciso de mudar a hora de sábado</p><p>O cliente escolhe outra hora sozinho, até 12 horas antes. A antiga só fica livre quando ele confirma a nova.</p></div></li>
+<li style="--at:5"><time>17:30</time><div><p class="said">Posso falar com alguém?</p><p>A conversa passa para a equipa, e o assistente cala-se até lha devolverem.</p></div></li>
+<li class="night" style="--at:2"><time>22:40</time><div><p class="said">Boa noite, têm vaga amanhã?</p><p>O salão fechou há horas. De manhã, a marcação das 10:00 já está na agenda.</p></div></li>
+</ol>
+</section>
+
+<section class="panel" id="painel" aria-labelledby="painelTitle">
+<h2 id="painelTitle">A equipa vê tudo e entra quando quiser</h2>
+<img src="painel-agenda.webp" width="2160" height="1290" loading="lazy" alt="Painel do Recaptio com a agenda do dia: três profissionais em colunas e os detalhes de uma marcação à direita.">
+<div class="split">
+<dl>
+<dt>Assumir uma conversa</dt><dd>Um toque e o assistente deixa de responder. Outro, e volta.</dd>
+<dt>Ver quem espera</dt><dd>Quem está há mais tempo sem resposta aparece primeiro.</dd>
+<dt>Marcar quem telefona</dt><dd>A equipa escolhe o serviço e a hora, e esse espaço deixa de ser oferecido no WhatsApp.</dd>
+<dt>Desmarcar</dt><dd>O cliente é avisado na conversa. Se o WhatsApp já não permitir escrever-lhe, o painel diz que é preciso telefonar.</dd>
+</dl>
+<img src="painel-conversa.webp" width="2160" height="1290" loading="lazy" alt="Painel do Recaptio com uma conversa aberta: a lista de clientes à esquerda, as mensagens ao centro e a marcação à direita.">
+</div>
+</section>
+
+<section class="limits" aria-labelledby="limitsTitle">
+<h2 id="limitsTitle">O que o Recaptio não faz</h2>
+<dl>
+<div><dt>Não inventa preços nem horas.</dt><dd>Só usa a lista de serviços e a agenda que o salão lhe deu.</dd></div>
+<div><dt>Não marca sem o cliente confirmar.</dt><dd>Mostra o resumo completo e espera pela resposta. Sem ela, a hora volta a ficar livre ao fim de 5 minutos.</dd></div>
+<div><dt>Não se faz passar por uma pessoa.</dt><dd>Apresenta-se como assistente automático logo na primeira mensagem.</dd></div>
+<div><dt>Ainda não liga à agenda que o salão já usa.</dt><dd>Hoje trabalha com a sua própria agenda. Diga-nos qual usa, para sabermos por onde começar.</dd></div>
+</dl>
+</section>
+
+<section class="ask" id="perguntas" aria-labelledby="askTitle">
+<h2 id="askTitle">O que os salões costumam querer saber</h2>
+<div>
+<details open><summary>Já posso usar no meu salão?</summary><p>Está em fase de teste e procura os primeiros salões em Portugal. Primeiro configuramos os serviços, os preços e os horários, e experimentamos consigo. Só depois fala com os seus clientes.</p></details>
+<details><summary>Quanto custa?</summary><p>O preço ainda não está definido. Recebe o valor por escrito antes de começar, com o que inclui.</p></details>
+<details><summary>O cliente precisa de instalar alguma coisa?</summary><p>Não. Usa o WhatsApp que já tem e pode tocar nas opções ou escrever.</p></details>
+<details><summary>E os clientes com mais idade?</summary><p>As mensagens são curtas, fazem uma pergunta de cada vez e dizem o dia por extenso. Quem preferir uma pessoa escreve AJUDA.</p></details>
+<details><summary>Que dados ficam guardados?</summary><p>O nome, as preferências, as mensagens e as marcações, para tratar das visitas ao salão. O cliente escreve APAGAR e o nome, as preferências e a conversa desaparecem; as marcações confirmadas ficam.</p></details>
+<details><summary>Posso manter o número do salão?</summary><p>Depende de como usa hoje o WhatsApp nesse número. Vemos isso consigo antes de mudar o que quer que seja.</p></details>
+</div>
+</section>
+
+<section class="free" id="contacto" aria-labelledby="freeTitle">
+<p class="hour">Amanhã</p>
+<div>
+<h2 id="freeTitle">Este espaço está livre para o seu salão</h2>
+<p>Mostramos o Recaptio com os seus serviços e os seus preços, e ouvimos como marca hoje.</p>
+<!-- O número e o e-mail escrevem-se em contacto.js -->
+<p class="reach"><span id="whatsapp">WhatsApp: [número por preencher]</span><span id="email">E-mail: [endereço por preencher]</span></p>
+</div>
+</section>
+</main>
+
+<footer><p>Recaptio, Portugal. «Studio Demo» e as pessoas mostradas são inventados.</p><nav aria-label="Informação legal"><a href="legal.html#privacidade">Privacidade</a><a href="legal.html#termos">Termos</a></nav></footer>
+<script src="contacto.js"></script>
+<script src="demo.js"></script>
+</body></html>
