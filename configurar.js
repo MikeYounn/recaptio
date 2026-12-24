@@ -148,7 +148,7 @@ function order(shop, version, seconds, page) {
  function tick() { if (clockState === 'a contar' && step < 3 && !document.hidden) { seconds++; paintClock(); save(); } }
  function paintClock() {
   $('relogio').textContent = watch(seconds);
-  $('desde').textContent = clockState === 'parado' ? 'O relógio começa na primeira resposta.' : clockState === 'feito' ? 'foi o que demorou a configurar' : 'desde que começou';
+  $('desde').textContent = clockState === 'parado' ? 'O relógio começa na primeira resposta.' : clockState === 'feito' ? 'O relógio parou: já preencheu tudo.' : 'desde que começou';
  }
  function start() { if (clockState !== 'parado') return; clockState = 'a contar'; $('aviso').textContent = ''; paintClock(); }
 

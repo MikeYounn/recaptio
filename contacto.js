@@ -4,7 +4,10 @@ const CONTACTO = {
  whatsapp: "+351915864119",
  email: "recaptiocontact@proton.me",
  // O seu nome, para a página de privacidade: aparece como responsável pelo site.
- responsavel: "Mike Marques"
+ responsavel: "Mike Marques",
+ // A lei pede o NIF e a morada a quem vende pela internet. Aparecem só na página de privacidade. Vazios, não aparecem.
+ nif: "299944875",
+ morada: "Rua Cintura do Porto B 4 D, 1950-323 Lisboa"
 };
 
 // Os preços que o site mostra, em euros. Entre aspas vazias, aparece «a combinar».
@@ -36,8 +39,9 @@ const CONTACTOS = (() => {
  const show = (id, text, link) => { const a = document.createElement('a'); a.href = link; a.textContent = text; document.getElementById(id)?.replaceChildren(a); };
  if (good.number) show('whatsapp', 'WhatsApp: ' + CONTACTO.whatsapp.trim(), 'https://wa.me/' + good.number);
  if (good.mail) show('email', 'E-mail: ' + good.mail, 'mailto:' + good.mail);
- const who = document.getElementById('responsavel'), name = (CONTACTO.responsavel || '').trim();
+ const who = document.getElementById('responsavel'), rest = document.getElementById('identificacao'), name = (CONTACTO.responsavel || '').trim();
  if (who && name) who.textContent = name;
+ if (rest) rest.textContent = [CONTACTO.nif && 'NIF ' + CONTACTO.nif, CONTACTO.morada].filter(Boolean).map(part => ', ' + part).join('');
  for (const p of document.querySelectorAll('[data-preco]')) p.textContent = PRECOS[p.dataset.preco] ? PRECOS[p.dataset.preco] + ' €' : 'a combinar';
  for (const p of document.querySelectorAll('[data-se]')) p.hidden = !(p.dataset.se === 'painel' ? good.painel : Object.keys(good.pagar).length); // só se diz o que está ligado
  for (const p of document.querySelectorAll('[data-formas]')) p.textContent = `Por ${FORMAS.sozinhas || 'cartão'}, a mensalidade cobra-se sozinha.` + (FORMAS.pedidas ? ` Se preferir ${FORMAS.pedidas}, diga-nos no pedido: recebe a conta todos os meses.` : '');
