@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Set up Recaptio for your business</title>
+<meta name="description" content="Choose your trade, correct the services and prices and try the conversation with your own business. It's free and needs no account.">
+<meta name="theme-color" content="#f7bd1f">
+<meta property="og:title" content="Set up Recaptio for your business">
+<meta property="og:description" content="Choose your trade, correct the services and prices and try the conversation with your own business. It's free and needs no account.">
+<meta property="og:url" content="https://recaptio.app/setup.html">
+<meta property="og:image" content="https://recaptio.app/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<link rel="alternate" hreflang="pt" href="https://recaptio.app/configurar.html"><link rel="alternate" hreflang="en" href="https://recaptio.app/setup.html">
+<link rel="icon" href="icone.png"><link rel="stylesheet" href="estilo.css">
+</head>
+<body class="configurar" data-passo="1">
+<a class="saltar" href="#ficha">Skip to the content</a>
+
+<header class="passos">
+<a class="marca" href="en.html" aria-label="Recaptio, back to the start"><img src="logo-tinta.webp" width="400" height="92" alt="Recaptio"></a>
+<a class="lingua" href="configurar.html" lang="pt-PT" hreflang="pt">Português</a>
+<div class="tempo"><p class="relogio" id="relogio" role="timer" aria-label="Setup time">0:00</p><p id="desde">The clock starts with your first answer.</p></div>
+<ol class="senhas" id="passos">
+<li><button class="senha" type="button" data-ir="1"><b>1</b><span><strong>Your business</strong><small>to do</small></span></button></li>
+<li><button class="senha" type="button" data-ir="2"><b>2</b><span><strong>Services and prices</strong><small>to do</small></span></button></li>
+<li><button class="senha" type="button" data-ir="3"><b>3</b><span><strong>Try it</strong><small>a conversation and your calendar</small></span></button></li>
+<li><button class="senha" type="button" data-ir="4"><b>4</b><span><strong>Order</strong><small>nothing to pay yet</small></span></button></li>
+<li class="senha"><b>5</b><span><strong>Connect WhatsApp</strong><small>we do it with you, after the order</small></span></li>
+</ol>
+<p class="ajuda"><strong>Would you rather we did it?</strong><button class="ligacao" type="button" id="plus">Ask for the Plus setup</button></p>
+</header>
+
+<form class="ficha" id="ficha" novalidate>
+<noscript><p class="erro">This page needs JavaScript to show the conversation. You can contact us from the <a href="en.html#contacto">main page</a>.</p></noscript>
+<p class="erro" id="aviso" role="status"></p>
+
+<section data-passo="1">
+<h1 tabindex="-1">What business do you have?</h1>
+<p class="sobre">Choose your trade and we fill in the rest with what is most usual. You only correct what is different.</p>
+<div class="campo"><label for="ramo">Trade</label><select id="ramo"><option value="">Choose here</option></select><p class="erro" id="erro-ramo"></p></div>
+<div class="campo"><label for="nome">Business name, as your customers know it</label><input id="nome" type="text" maxlength="40" autocomplete="organization"><p class="erro" id="erro-nome"></p></div>
+<div id="horario">
+<fieldset class="campo"><legend>Days you are open</legend>
+<div class="semanas" id="dias"><label><input type="checkbox" value="1"><span>Mon</span></label><label><input type="checkbox" value="2"><span>Tue</span></label><label><input type="checkbox" value="3"><span>Wed</span></label><label><input type="checkbox" value="4"><span>Thu</span></label><label><input type="checkbox" value="5"><span>Fri</span></label><label><input type="checkbox" value="6"><span>Sat</span></label><label><input type="checkbox" value="7"><span>Sun</span></label></div>
+<p class="erro" id="erro-dias"></p></fieldset>
+<div class="campo horario"><label>Opens at <select id="abre" class="hora"></select></label><label>Closes at <select id="fecha" class="hora"></select></label><p class="erro" id="erro-horas"></p></div>
+<div class="campo horario"><label class="sim"><input id="almoco" type="checkbox"> Closes for lunch</label><span id="almoco-horas"><label>from <select id="sai" class="hora"></select></label><label>to <select id="volta" class="hora"></select></label></span><p class="erro" id="erro-almoco"></p></div>
+<div class="campo horario" id="linha-sabado"><label class="sim"><input id="sabado" type="checkbox"> Closes at another time on Saturdays</label><span id="sabado-horas"><label>at <select id="sabado-fecha" class="hora"></select></label></span><p class="erro" id="erro-sabado"></p></div>
+<div class="campo horario"><label class="sim"><input id="feriados" type="checkbox"> Closes on national holidays</label></div>
+</div>
+<fieldset class="campo" id="equipa"><legend>Who serves customers</legend>
+<p>Customers see this name in their booking.</p>
+<div id="pessoas"></div>
+<button class="ligacao" type="button" id="juntar-pessoa">Add a person</button>
+<p class="erro" id="erro-pessoas"></p></fieldset>
+<p class="seguir"><button class="botao" type="submit">Continue</button><span>You can change everything later.</span></p>
+</section>
+
+<section data-passo="2" hidden>
+<h1 tabindex="-1" id="titulo-servicos">What do you do and what does it cost?</h1>
+<p class="sobre" id="sobre-servicos"></p>
+<fieldset class="campo"><legend class="so-leitor">Services</legend>
+<div class="cabecalho" id="cabecalho" aria-hidden="true"></div>
+<div class="servicos" id="servicos"></div>
+<button class="ligacao" type="button" id="juntar-servico">Add another service</button>
+<label class="sim" id="linha-quem"><input id="quem" type="checkbox"> Some services are done by one person only</label>
+<p class="erro" id="erro-servicos"></p></fieldset>
+<p class="seguir"><button class="botao" type="submit">Try it</button><button class="ligacao" type="button" data-ir="1">Back to step 1</button></p>
+</section>
+
+<section data-passo="3" hidden>
+<h1 tabindex="-1">Try it. Your&nbsp;booking lands here.</h1>
+<p class="sobre">The other bookings are invented, so the calendar isn't empty.</p>
+<p class="ficou" id="ficou" role="status"></p>
+<div class="folha" id="agenda" tabindex="0" role="group" aria-label="Example calendar"></div>
+<p class="seguir"><button class="botao" type="submit">It's how I want it</button><button class="ligacao" type="button" data-ir="2">Correct the services</button></p>
+</section>
+
+<section data-passo="4" hidden>
+<h1 tabindex="-1">Which version would you like?</h1>
+<p class="sobre">Sending the order costs nothing and doesn't oblige you to buy. We reply and agree when to start.</p>
+<fieldset class="campo versoes-escolha"><legend class="so-leitor">Version</legend>
+<label><input type="radio" name="versao" value="inicial" id="versao-inicial"><span><strong>Starter</strong><em><b data-preco="mes">to be agreed</b> a month</em>We use the setup you've just made and connect WhatsApp with you.</span></label>
+<label><input type="radio" name="versao" value="plus" id="versao-plus"><span><strong>Plus</strong><em><b data-preco="plus">to be agreed</b> once, and then <b data-preco="mes">to be agreed</b> a month</em>We do the whole setup for you: tell us how you work and we hand it over ready.</span></label>
+</fieldset>
+<p id="falta" hidden>The setup isn't finished yet. <button class="ligacao" type="button" data-ir="3">Go on filling it in</button></p>
+<div id="enviar">
+<div id="ja" hidden>
+<h2>Open your panel now</h2>
+<p>It works right away, with your details, to try with your team. It's free. When you want to receive customers, we connect WhatsApp with you.</p>
+<p class="seguir"><a class="botao" id="por-painel">Open my panel</a></p>
+</div>
+<h2 id="titulo-pedido">The order you will send</h2>
+<p class="pedido" id="pedido"></p>
+<p class="seguir"><a class="botao" id="por-whatsapp" target="_blank" rel="noopener">Send by WhatsApp</a><a class="botao claro" id="por-email">Send by email</a><button class="ligacao" type="button" id="copiar">Copy the text</button></p>
+<p id="estado" role="status"></p>
+<p id="pagar" hidden>Made up your mind? <a id="pagar-ja" target="_blank" rel="noopener">Pay now, on Stripe's page</a>. <span data-formas></span></p>
+<p class="nota">We only get this text when you send it. Read the <a href="legal-en.html#privacidade">privacy page</a> and the <a href="legal-en.html#termos">terms</a>.</p>
+</div>
+</section>
+</form>
+
+<aside class="prova" id="prova" aria-labelledby="titulo-conversa">
+<h2 id="titulo-conversa" tabindex="-1">Your Recaptio, now</h2>
+<p class="so-escrever">It changes as you fill it in.</p><p class="so-provar">Tap the replies, as if you were one of your customers.</p>
+<div class="conversa" id="conversa" role="log" aria-label="Example conversation"></div>
+<small>Demonstration. No message is sent.</small>
+</aside>
+<script src="contacto.js"></script><script src="demo.js"></script><script src="configurar.js"></script>
+</body>
+</html>

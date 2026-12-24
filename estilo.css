@@ -46,6 +46,8 @@ h1:focus-visible,h2:focus-visible{outline:0}
 .marca img{width:157px;padding:5px 0}
 .topo nav{display:flex;flex-wrap:wrap;gap:0 34px}
 .topo nav a{text-decoration:none;padding:9px 0}
+.lingua{padding:9px 0;font-weight:600}
+@media(min-width:901px){.topo .lingua{order:1}}
 .topo nav a:hover{text-decoration:underline 2px}
 .porta{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:40px 72px;align-items:start;padding:36px var(--m) 72px;background:var(--amarelo);overflow:hidden}
 .letreiro{grid-column:1/-1;width:calc(100% + 98px);max-width:none;margin-left:-50px}
@@ -88,6 +90,8 @@ h1:focus-visible,h2:focus-visible{outline:0}
 .ramos em{font-style:normal;font-size:18px;font-weight:700;text-align:right;text-decoration:underline 2px;text-underline-offset:5px}
 .ramos em::after{content:"Experimentar"}
 .ramos details[open] em::after{content:"Fechar"}
+.ramos:lang(en) em::after{content:"Try it"}
+.ramos:lang(en) details[open] em::after{content:"Close"}
 .aberto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 118px;gap:0 28px;padding:10px 0 44px}
 .aberto>div{grid-column:2/-1;--dele:var(--tinta);--sobre:var(--papel)}
 .aberto small{display:block;margin-top:14px;text-align:right}
@@ -157,7 +161,7 @@ figcaption{margin-top:12px;font-size:16px;color:var(--suave)}
 .contactos a{display:inline-block;padding:9px 0}
 .rodape{display:flex;flex-wrap:wrap;gap:6px 28px;padding:18px var(--m) 26px;background:var(--amarelo);border-top:2px solid var(--tinta);font-size:16px}
 .rodape span{margin-right:auto;padding:10px 0}
-.rodape a{padding:10px 0}
+.rodape a{min-width:44px;padding:10px 0}
 
 /* Configurar: relógio e senhas à esquerda, a ficha ao meio, a conversa à direita */
 .configurar{display:grid;grid-template-columns:420px minmax(0,1fr) 396px;align-items:start;min-height:100vh;--m:0px}
@@ -210,6 +214,7 @@ figcaption{margin-top:12px;font-size:16px;color:var(--suave)}
 .preco input{padding-right:32px!important}
 .preco span{position:absolute;right:13px;top:13px;pointer-events:none}
 .ficha .seguir{margin-top:30px}
+#ja{margin-bottom:46px}
 .ficha .ficou{max-width:none;margin-bottom:24px;min-height:112px}
 .versoes-escolha{border-top:2px solid var(--tinta)}
 .versoes-escolha label{display:flex;gap:18px;padding:18px 0;border-bottom:2px solid var(--tinta);cursor:pointer}
@@ -293,6 +298,7 @@ figcaption{margin-top:12px;font-size:16px;color:var(--suave)}
  .porta,.sozinho,.ate,.perguntas{grid-template-columns:minmax(0,1fr)}
  .porta{padding-top:22px;gap:26px}
  .letreiro{width:calc(100% + 60px);margin-left:-30px}
+ .letreiro:lang(en){width:calc(100% + 24px);margin-left:-12px}
  .ramos summary{grid-template-columns:minmax(0,1fr) auto;min-height:0;padding:18px 0;font-size:19px}
  .ramos summary span{grid-row:2;grid-column:1/-1}
  .aberto{display:flex;flex-direction:column;gap:26px;padding-bottom:36px}
@@ -308,11 +314,12 @@ figcaption{margin-top:12px;font-size:16px;color:var(--suave)}
  body{font-size:18px}
  .topo{padding-top:20px}
  .topo nav{gap:0 22px;font-size:17px}
- .topo nav a:nth-child(1),.topo nav a:nth-child(3){display:none}
+ .topo:not(.baixo) nav a:nth-child(1),.topo:not(.baixo) nav a:nth-child(3){display:none}
  .ramos summary{column-gap:12px}
  .ramos strong{font-size:clamp(24px,7.6vw,33px)}
  .configurar{display:block}
- .passos{position:sticky;top:0;z-index:2;grid-template-columns:auto minmax(0,1fr);gap:0 18px;padding:12px 20px}
+ .passos{position:sticky;top:-50px;z-index:2;grid-template-columns:auto minmax(0,1fr);gap:0 18px;padding:6px 20px 12px} /* a linha da língua sai do ecrã ao descer */
+ .passos .lingua{grid-column:1/-1;justify-self:end}
  .passos .marca,.ajuda,.passos .tempo>p+p,.passos strong{display:none}
  .volta{font-size:17px;text-transform:capitalize}
  .volta span{display:none}
@@ -337,3 +344,4 @@ figcaption{margin-top:12px;font-size:16px;color:var(--suave)}
  .com-equipa .servico select:last-of-type{grid-column:1/-1;grid-row:3}
  .seguir .botao{width:100%}
 }
+@media(max-width:350px){.passos .relogio{font-size:31px}}

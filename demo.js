@@ -34,6 +34,40 @@ const T = {
  "opt_unbook_yes": "Sim, desmarcar",
  "opt_keep": "Não, manter"
 };
+// A versão inglesa das mesmas linhas, para as páginas em inglês.
+const T_EN = {
+ "intro": "🤖 Hello! I'm the automated booking assistant for {salon}.\n\n",
+ "menu_tap": "📋 Which service would you like?",
+ "menu_open_tap": "📋 What do you need?",
+ "consultation": " · the team talks to you first",
+ "opt_help": "🙋 Talk to the team",
+ "day_tap": "📅 Which day would you like?",
+ "name": "📅 {day}\n👤 What name should the booking be under?\nType the name and send it.",
+ "name_open": "📅 {day}\n👤 What name should the request be under?\nType the name and send it.",
+ "service_line": "📋 {service}",
+ "service_staff_line": "📋 {service} with {staff}",
+ "offers_tap": "You chose:\n{services}\n📅 {day}\n💶 Total: {price}\n\n🕐 Available times.",
+ "at": "At {start}",
+ "opt_other_day": "Another day",
+ "held_tap": "Please check that everything is right:\n\n👤 {name}\n📅 {day}\n🕐 At {start}, ends at {end}\n{lines}\n💶 Total: {price}\n\n{pending}\nTap “Confirm” to book.",
+ "pending": "It isn't booked yet.",
+ "pending_move": "Your booking hasn't changed yet.",
+ "confirmed": "✅ Booking confirmed at {salon}.\n\n👤 {name}\n📅 {day}\n🕐 At {start}, ends at {end}\n{lines}\n💶 Total: {price}\n\n",
+ "change_hint_tap": "To change or cancel it, tap one of the buttons below.\nYou can do this up to {hours} hours before.",
+ "moved": "Your booking has changed.\nThe old time is no longer booked: {day} at {start}.\n\n",
+ "move": "Let's change this booking:\n{day} at {start}\n{lines}\nIt only changes when you confirm the new time.\n\n",
+ "unbook_tap": "Do you really want to cancel this booking?\n\n📅 {day}\n🕐 At {start}, ends at {end}\n{lines}",
+ "unbooked_tap": "Done. Your booking has been cancelled.\n📅 {day}\n🕐 At {start}\n\n",
+ "kept": "I haven't changed anything. Your booking stays as it was.\n📅 {day}\n🕐 At {start}, ends at {end}",
+ "released_tap": "Cancelled. Nothing has been booked.\n\n",
+ "handover": "🙋 I've passed this conversation to the team.\nThey'll reply here as soon as they can.\nNothing has been booked yet.",
+ "opt_confirm": "Confirm",
+ "opt_cancel": "Cancel",
+ "opt_move": "Change day or time",
+ "opt_unbook": "Cancel booking",
+ "opt_unbook_yes": "Yes, cancel it",
+ "opt_keep": "No, keep it"
+};
 // O que cada ramo traz preenchido. Um serviço é [nome, minutos, cêntimos]; sem preço, a equipa fala primeiro.
 // Com "requests", o Recaptio só recebe o pedido: minutos maior do que zero quer dizer que pergunta o dia e o nome.
 const RAMOS = {
@@ -54,12 +88,34 @@ const RAMOS = {
  "veterinario": {"label": "Veterinário", "name": "Veterinária do Jardim", "days": "123456", "opens": "09:00", "closes": "19:30", "lunch": ["13:00", "14:30"], "saturday": "13:00", "team": ["Dra. Sofia", "Dr. Miguel"], "services": [["Consulta", 30, 3500], ["Vacina", 15, 3000], ["Banho e tosquia", 90, 3500], ["Marcar uma cirurgia", 0, null]]},
  "outro": {"label": "Outro ramo", "name": "O Meu Negócio", "days": "12345", "opens": "09:00", "closes": "18:00", "lunch": ["13:00", "14:00"], "saturday": null, "team": ["Ana"], "services": [["Atendimento", 30, 2000], ["Atendimento longo", 60, 3500], ["Pedir orçamento", 0, null]]}
 };
+// Em inglês mudam só as palavras: [ramo, nome do negócio, serviços pela mesma ordem].
+const RAMOS_EN = {
+ "barbearia": ["Barber shop", "The Square Barbers", ["Haircut", "Beard trim", "Haircut and beard", "Child's haircut"]],
+ "cabeleireiro": ["Hairdresser", "Central Hairdressers", ["Cut and blow-dry", "Blow-dry", "Colour", "Men's haircut"]],
+ "clinica": ["Clinic or practice", "The Square Clinic", ["First appointment", "Follow-up", "Ask for a certificate"]],
+ "conducao": ["Driving school", "Good Road Driving School", ["Driving lesson", "Double lesson", "Test preparation", "Sign up"]],
+ "estetica": ["Nails and beauty", "Hazel Studio", ["Manicure", "Gel polish", "Pedicure", "Leg waxing"]],
+ "explicacoes": ["Tutoring and lessons", "Full Stop Tutoring", ["Maths lesson", "Portuguese lesson", "Exam preparation"]],
+ "fisioterapia": ["Physiotherapy and massage", "Movement Space", ["Assessment", "Physiotherapy session", "Massage"]],
+ "florista": ["Florist", "Corner Flowers", ["Bunch of flowers", "Flowers for a party", "Home delivery", "Another question"]],
+ "fotografia": ["Photography", "North Light Studio", ["Passport photo", "Portrait session", "Family session", "Wedding or party"]],
+ "loja": ["Shop", "The Neighbourhood Shop", ["Ask if you have an item", "Order an item", "Collect an order", "Exchange or return"]],
+ "oficina": ["Car garage", "The Corner Garage", ["Service", "Oil change", "Brakes", "Diagnosis", "Ask for a quote"]],
+ "bicicletas": ["Bicycle workshop", "The Street Workshop", ["Full service", "Adjust brakes", "Change a tyre", "Build a new bicycle"]],
+ "restaurante": ["Restaurant", "The Bridge Restaurant", ["Table for 2", "Table for 4", "Table for 6 or more", "Takeaway"]],
+ "treino": ["Personal training", "Training in the Square", ["One-to-one training", "Training for two", "Fitness assessment"]],
+ "veterinario": ["Vet", "The Garden Vet", ["Appointment", "Vaccine", "Bath and trim", "Arrange an operation"]],
+ "outro": ["Another trade", "My Business", ["Appointment", "Long appointment", "Ask for a quote"]]
+};
+const EN = document.documentElement.lang === 'en', tr = (pt, en) => EN ? en : pt, SAID = tr(T, T_EN);
+if (EN) for (const [id, [label, name, services]] of Object.entries(RAMOS_EN)) { const r = RAMOS[id]; Object.assign(r, {label, name}); if (r.requests) r.team = ['Team']; services.forEach((s, i) => { r.services[i][0] = s; }); }
 const PEOPLE = ["Rosa", "Amílcar", "Vera", "Luís", "Inês", "Filipe", "Graça", "Nuno", "Carla", "Abel", "Teresa", "Joel"]; // clientes inventados
 
 const minutes = t => +t.slice(0, 2) * 60 + +t.slice(3), clock = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-const price = cents => (cents / 100).toFixed(2).replace('.', ',') + ' €';
+const price = cents => tr((cents / 100).toFixed(2).replace('.', ',') + ' €', '€' + (cents / 100).toFixed(2));
 const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 function dayName(d, short) {
+ if (EN) return d.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'}).replace(',', '');
  const s = d.toLocaleDateString('pt-PT', {weekday: 'long', day: 'numeric', month: 'long'});
  return s[0].toUpperCase() + (short ? s.slice(1).replace('-feira', '') : s.slice(1));
 }
@@ -114,9 +170,9 @@ const el = (tag, text, cls) => { const e = document.createElement(tag); if (text
 function chat(box, shop, changed = () => {}) {
  let wish = null, booked = null, moving = false, tapped = false;
  box.replaceChildren();
- const fill = (key, values) => T[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
+ const fill = (key, values) => SAID[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
  const facts = b => ({salon: shop.name, hours: 12, name: b.name, day: b.date && dayName(b.date), start: clock(b.at), end: clock(b.at + b.service.minutes), price: price(b.service.cents),
-  services: fill('service_line', {service: b.service.name}), lines: fill('service_staff_line', {service: b.service.name, staff: shop.team[b.who]}), pending: T[moving ? 'pending_move' : 'pending']});
+  services: fill('service_line', {service: b.service.name}), lines: fill('service_staff_line', {service: b.service.name, staff: shop.team[b.who]}), pending: SAID[moving ? 'pending_move' : 'pending']});
  const say = (text, customer) => box.append(el('p', text.trim(), customer ? 'msg cliente' : 'msg'));
  function settle(control) { if (!tapped) { box.scrollTop = 0; return; } box.scrollTop = box.scrollHeight; control.focus({preventScroll: true}); }
  // Cada passo mostra as suas opções; tocar numa escreve-a como mensagem do cliente e tira as outras.
@@ -130,46 +186,46 @@ function chat(box, shop, changed = () => {}) {
   box.append(options); settle(options.firstElementChild);
  }
  function start(text) {
-  wish = null; say(text + T[shop.requests ? 'menu_open_tap' : 'menu_tap']);
-  offer([...shop.services.map(s => [s.name, () => pick(s), s.cents !== null ? price(s.cents) : shop.requests ? '' : T.consultation.replace(' · ', '')]), [T.opt_help, () => team({})]]);
+  wish = null; say(text + SAID[shop.requests ? 'menu_open_tap' : 'menu_tap']);
+  offer([...shop.services.map(s => [s.name, () => pick(s), s.cents !== null ? price(s.cents) : shop.requests ? '' : SAID.consultation.replace(' · ', '')]), [SAID.opt_help, () => team({})]]);
  }
  const pick = service => { wish = {service, name: ''}; if (askedFirst(shop, service)) team(wish); else askDay(''); };
  function team(request) { // daqui em diante responde uma pessoa: a demonstração acaba
-  say(T.handover); changed({request});
-  const again = el('button', 'Começar outra vez', 'outra'); again.type = 'button';
+  say(SAID.handover); changed({request});
+  const again = el('button', tr('Começar outra vez', 'Start again'), 'outra'); again.type = 'button';
   again.onclick = () => { box.replaceChildren(); changed({}); start(fill('intro', {salon: shop.name})); };
   box.append(again); settle(again);
  }
  function askDay(text) {
   const days = nextDays(shop, wish.service, new Date());
   if (!days.length) return team(wish);
-  say(text + T.day_tap); offer(days.map(d => [dayName(d, true), () => { wish.date = d; wish.name ? times() : askName(); }]));
+  say(text + SAID.day_tap); offer(days.map(d => [dayName(d, true), () => { wish.date = d; wish.name ? times() : askName(); }]));
  }
  function askName() {
   say(fill(shop.requests ? 'name_open' : 'name', facts(wish)));
-  const form = el('form', undefined, 'opcoes'), name = el('input'), send = el('button', 'Enviar');
-  name.setAttribute('aria-label', 'Nome para a marcação'); name.placeholder = 'O seu nome'; name.required = true; name.maxLength = 30; name.autocomplete = 'off';
+  const form = el('form', undefined, 'opcoes'), name = el('input'), send = el('button', tr('Enviar', 'Send'));
+  name.setAttribute('aria-label', tr('Nome para a marcação', 'Name for the booking')); name.placeholder = tr('O seu nome', 'Your name'); name.required = true; name.maxLength = 30; name.autocomplete = 'off';
   form.append(name, send); box.append(form); settle(name);
   form.onsubmit = e => { e.preventDefault(); const text = name.value.trim(); if (!text) return; form.remove(); say(text, true); wish.name = text; shop.requests ? team(wish) : times(); };
  }
  function times() {
   say(fill('offers_tap', facts(wish)));
-  offer([...freeTimes(shop, wish.date, wish.service).slice(0, 6).map(f => [fill('at', {start: clock(f.at)}), () => { Object.assign(wish, f); check(); }]), [T.opt_other_day, () => askDay('')]]);
+  offer([...freeTimes(shop, wish.date, wish.service).slice(0, 6).map(f => [fill('at', {start: clock(f.at)}), () => { Object.assign(wish, f); check(); }]), [SAID.opt_other_day, () => askDay('')]]);
  }
  function check() {
   say(fill('held_tap', facts(wish))); changed({held: wish, booked});
-  offer([[T.opt_confirm, () => {
+  offer([[SAID.opt_confirm, () => {
    const old = moving && booked; booked = wish; wish = null; moving = false; changed({booked});
    done((old ? fill('moved', facts(old)) : '') + fill('confirmed', facts(booked)) + fill('change_hint_tap', facts(booked)));
-  }], [moving ? T.opt_keep : T.opt_cancel, () => {
+  }], [moving ? SAID.opt_keep : SAID.opt_cancel, () => {
    const kept = moving; wish = null; moving = false; changed({booked});
-   kept ? done(fill('kept', facts(booked))) : start(T.released_tap);
+   kept ? done(fill('kept', facts(booked))) : start(SAID.released_tap);
   }]]);
  }
  function done(text) {
   say(text);
-  offer([[T.opt_move, () => { moving = true; wish = {service: booked.service, name: booked.name}; askDay(fill('move', facts(booked))); }],
-   [T.opt_unbook, () => { say(fill('unbook_tap', facts(booked))); offer([[T.opt_unbook_yes, () => { const was = facts(booked); booked = null; changed({}); start(fill('unbooked_tap', was)); }], [T.opt_keep, () => done(fill('kept', facts(booked)))]]); }]]);
+  offer([[SAID.opt_move, () => { moving = true; wish = {service: booked.service, name: booked.name}; askDay(fill('move', facts(booked))); }],
+   [SAID.opt_unbook, () => { say(fill('unbook_tap', facts(booked))); offer([[SAID.opt_unbook_yes, () => { const was = facts(booked); booked = null; changed({}); start(fill('unbooked_tap', was)); }], [SAID.opt_keep, () => done(fill('kept', facts(booked)))]]); }]]);
  }
  start(fill('intro', {salon: shop.name}));
 }
@@ -194,9 +250,9 @@ function sheet(box, shop, date, {held, booked}) {
 function outcome(box, shop, {held, booked, request}, empty) {
  const b = held || booked || request;
  if (!b) return box.replaceChildren(empty);
- const when = b.date ? dayName(b.date, true) + (b.who === undefined ? '' : ', ' + clock(b.at)) + ', ' + b.name : b.service ? b.service.name : 'Quer falar com uma pessoa';
- const what = b.who !== undefined ? `${b.service.name} com ${shop.team[b.who]}, ${b.service.minutes} minutos` : b.date ? b.service.name : '';
- box.replaceChildren(held ? 'Guardada na agenda até confirmar' : booked ? 'Marcada na agenda' : 'Pedido entregue à equipa', el('b', when), what);
+ const when = b.date ? dayName(b.date, true) + (b.who === undefined ? '' : ', ' + clock(b.at)) + ', ' + b.name : b.service ? b.service.name : tr('Quer falar com uma pessoa', 'Wants to talk to a person');
+ const what = b.who !== undefined ? `${b.service.name} ${tr('com', 'with')} ${shop.team[b.who]}, ${b.service.minutes} ${tr('minutos', 'minutes')}` : b.date ? b.service.name : '';
+ box.replaceChildren(held ? tr('Guardada na agenda até confirmar', 'Held in the calendar until confirmed') : booked ? tr('Marcada na agenda', 'Booked in the calendar') : tr('Pedido entregue à equipa', 'Request handed to the team'), el('b', when), what);
 }
 
 // Página principal: cada ramo abre a sua conversa.
