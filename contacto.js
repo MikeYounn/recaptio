@@ -7,13 +7,39 @@ const CONTACTO = {
  responsavel: "Mike Marques"
 };
 
+// Os preços que o site mostra, em euros. Entre aspas vazias, aparece «a combinar».
+const PRECOS = {
+ mes: "29", // por mês, nas duas versões
+ plus: "199" // uma só vez, pela configuração feita por si
+};
+
+// O endereço do servidor dos painéis, sem nada depois. Exemplo: https://painel.recaptio.app
+// Com ele, quem acaba a configuração abre logo o seu painel. Vazio, os pedidos chegam por mensagem.
+const PAINEL = "";
+
+// Os links de pagamento que criar na Stripe (começam por https://buy.stripe.com/). Vazios, o site não fala em pagar.
+const PAGAMENTO = {
+ inicial: "",
+ plus: ""
+};
+
+// As formas de pagamento que o site anuncia, só depois de haver links. Apague as que a Stripe ainda não lhe tiver ligado.
+const FORMAS = {
+ sozinhas: "cartão, Apple Pay ou PayPal", // cobram-se sozinhas todos os meses
+ pedidas: "MB WAY ou transferência bancária" // o cliente paga cada conta quando a recebe
+};
+
 // Daqui para baixo não é preciso mudar nada.
-(() => {
- const digits = CONTACTO.whatsapp.replace(/\D/g, '').replace(/^00/, ''), mail = CONTACTO.email.trim();
- const number = digits.length === 9 ? '351' + digits : digits; // um número português sem indicativo
+const CONTACTOS = (() => {
+ const digits = CONTACTO.whatsapp.replace(/\D/g, '').replace(/^00/, ''), number = digits.length === 9 ? '351' + digits : digits; // um número português sem indicativo
+ const good = {painel: /^https:\/\/[\w.-]+$/.test(PAINEL) ? PAINEL : '', pagar: Object.fromEntries(Object.entries(PAGAMENTO).filter(([, link]) => /^https:\/\/buy\.stripe\.com\/\w+$/.test(link))), number: /^\d{10,15}$/.test(number) ? number : '', mail: /^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(CONTACTO.email.trim()) ? CONTACTO.email.trim() : ''};
  const show = (id, text, link) => { const a = document.createElement('a'); a.href = link; a.textContent = text; document.getElementById(id)?.replaceChildren(a); };
- if (/^\d{10,15}$/.test(number)) show('whatsapp', 'WhatsApp: ' + CONTACTO.whatsapp.trim(), 'https://wa.me/' + number);
- if (/^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(mail)) show('email', 'E-mail: ' + mail, 'mailto:' + mail);
+ if (good.number) show('whatsapp', 'WhatsApp: ' + CONTACTO.whatsapp.trim(), 'https://wa.me/' + good.number);
+ if (good.mail) show('email', 'E-mail: ' + good.mail, 'mailto:' + good.mail);
  const who = document.getElementById('responsavel'), name = (CONTACTO.responsavel || '').trim();
  if (who && name) who.textContent = name;
+ for (const p of document.querySelectorAll('[data-preco]')) p.textContent = PRECOS[p.dataset.preco] ? PRECOS[p.dataset.preco] + ' €' : 'a combinar';
+ for (const p of document.querySelectorAll('[data-se]')) p.hidden = !(p.dataset.se === 'painel' ? good.painel : Object.keys(good.pagar).length); // só se diz o que está ligado
+ for (const p of document.querySelectorAll('[data-formas]')) p.textContent = `Por ${FORMAS.sozinhas || 'cartão'}, a mensalidade cobra-se sozinha.` + (FORMAS.pedidas ? ` Se preferir ${FORMAS.pedidas}, diga-nos no pedido: recebe a conta todos os meses.` : '');
+ return good;
 })();

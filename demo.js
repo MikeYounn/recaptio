@@ -1,28 +1,32 @@
 'use strict';
-// A demonstração corre só no navegador: nada é enviado. test_site.py confirma que os textos, os preços,
-// as durações, o horário e a equipa continuam iguais aos do produto (localization.py e salon.json).
+// A demonstração corre só no navegador: nada é enviado. test_site.py confirma que cada linha de T é uma linha que o
+// Recaptio envia (localization.py), e test_site.cjs que cada ramo dá uma conversa inteira e um negócio que ele aceita.
 const T = {
- "intro": "🤖 Olá! Sou o assistente automático de marcações do {salon}.\n🙋 Para falar com uma pessoa da equipa, escreva AJUDA.",
+ "intro": "🤖 {salon}\nOlá! Sou o assistente automático de marcações.\n\n",
  "menu_tap": "📋 Que serviço quer marcar?",
- "variant_hair_tap": "📋 {service}: qual é o comprimento do seu cabelo agora?",
- "variant_tap": "📋 {service}: qual prefere?",
+ "menu_open_tap": "📋 Do que precisa?",
+ "consultation": " · a equipa fala consigo primeiro",
+ "opt_help": "🙋 Falar com a equipa",
  "day_tap": "📅 Para que dia quer marcar?",
  "name": "📅 {day}\n👤 Em que nome fica a marcação?\nEscreva o nome e envie.",
- "offers": "Escolheu:\n{services}\n📅 {day}\n💶 Total: {price}\n\n🕐 Horas disponíveis na agenda de TESTE:",
- "no_slots_tap": "📅 {day}\nNão há horas disponíveis nesse dia para o que escolheu.",
- "held_tap": "Veja se está tudo certo (marcação de TESTE):\n\n👤 {name}\n📅 {day}\n🕐 Às {start}, termina às {end}\n{lines}\n💶 Total: {price}\n\n{pending}\nToque em «Confirmar» para marcar.",
+ "name_open": "📅 {day}\n👤 Em que nome fica o pedido?\nEscreva o nome e envie.",
+ "service_line": "📋 {service}",
+ "service_staff_line": "📋 {service} com {staff}",
+ "offers_tap": "Escolheu:\n{services}\n📅 {day}\n💶 Total: {price}\n\n🕐 Horas disponíveis.",
+ "at": "Às {start}",
+ "opt_other_day": "Outro dia",
+ "held_tap": "Veja se está tudo certo:\n\n👤 {name}\n📅 {day}\n🕐 Às {start}, termina às {end}\n{lines}\n💶 Total: {price}\n\n{pending}\nToque em «Confirmar» para marcar.",
  "pending": "Ainda não ficou marcado.",
  "pending_move": "A sua marcação ainda não mudou.",
- "confirmed": "✅ Marcação de TESTE confirmada no {salon}.\n\n👤 {name}\n📅 {day}\n🕐 Às {start}, termina às {end}\n{lines}\n💶 Total: {price}",
+ "confirmed": "✅ Marcação confirmada: {salon}.\n\n👤 {name}\n📅 {day}\n🕐 Às {start}, termina às {end}\n{lines}\n💶 Total: {price}\n\n",
  "change_hint_tap": "Para mudar ou desmarcar, toque num dos botões aqui em baixo.\nPode fazê-lo até {hours} horas antes.",
- "moved": "A sua marcação mudou.\nA hora antiga já não está marcada: {day}, às {start}.",
- "move": "Vamos mudar esta marcação:\n{day}, às {start}\n{lines}\nEla só muda quando confirmar a nova hora.",
+ "moved": "A sua marcação mudou.\nA hora antiga já não está marcada: {day}, às {start}.\n\n",
+ "move": "Vamos mudar esta marcação:\n{day}, às {start}\n{lines}\nEla só muda quando confirmar a nova hora.\n\n",
  "unbook_tap": "Quer mesmo desmarcar esta marcação?\n\n📅 {day}\n🕐 Às {start}, termina às {end}\n{lines}",
- "unbooked_tap": "Pronto, a sua marcação de TESTE foi desmarcada.\n📅 {day}\n🕐 Às {start}",
+ "unbooked_tap": "Pronto, a sua marcação foi desmarcada.\n📅 {day}\n🕐 Às {start}\n\n",
  "kept": "Não mudei nada. A sua marcação continua como estava.\n📅 {day}\n🕐 Às {start}, termina às {end}",
- "released_tap": "Cancelado. Nada ficou marcado.",
- "service_staff_line": "📋 {service} com {staff}",
- "opt_other_day": "Outro dia",
+ "released_tap": "Cancelado. Nada ficou marcado.\n\n",
+ "handover": "🙋 Passei a conversa à equipa.\nVão responder-lhe aqui assim que puderem.\nAinda não ficou nada marcado.",
  "opt_confirm": "Confirmar",
  "opt_cancel": "Cancelar",
  "opt_move": "Mudar dia ou hora",
@@ -30,117 +34,178 @@ const T = {
  "opt_unbook_yes": "Sim, desmarcar",
  "opt_keep": "Não, manter"
 };
-const SALON = {
- "name": "Studio Demo", "notice": 12, "open": [["10:00", "13:00"], ["14:00", "19:00"]], "closed": [0, 1],
- "staff": [{"name": "Alex", "skills": ["hair_basic"]}, {"name": "Sofia", "skills": ["hair_basic"]}, {"name": "Bea", "skills": ["nails"]}],
- "services": {
-  "cut": {"name": "Corte", "skill": "hair_basic", "variants": {"standard": ["cabelo curto/médio", 30, 2000], "long": ["cabelo comprido", 45, 2500]}},
-  "finish": {"name": "Secagem / brushing", "skill": "hair_basic", "variants": {"standard": ["cabelo curto/médio", 20, 1500], "long": ["cabelo comprido", 35, 2000]}},
-  "manicure": {"name": "Manicure", "skill": "nails", "variants": {"classic": ["clássica", 30, 1500], "gel": ["gel", 60, 3000]}}
- }
+// O que cada ramo traz preenchido. Um serviço é [nome, minutos, cêntimos]; sem preço, a equipa fala primeiro.
+// Com "requests", o Recaptio só recebe o pedido: minutos maior do que zero quer dizer que pergunta o dia e o nome.
+const RAMOS = {
+ "barbearia": {"label": "Barbearia", "name": "Barbearia do Largo", "days": "23456", "opens": "10:00", "closes": "19:30", "lunch": ["13:00", "14:00"], "saturday": null, "team": ["Tiago", "André"], "services": [["Corte de cabelo", 30, 1400], ["Barba", 20, 900], ["Corte e barba", 45, 2000], ["Corte de criança", 30, 1100]]},
+ "cabeleireiro": {"label": "Cabeleireiro", "name": "Cabeleireiro Central", "days": "23456", "opens": "09:30", "closes": "19:00", "lunch": ["13:00", "14:00"], "saturday": null, "team": ["Sofia", "Marta"], "services": [["Corte e brushing", 60, 3000], ["Brushing", 45, 1500], ["Coloração", 120, 5500], ["Corte de homem", 30, 1400]]},
+ "clinica": {"label": "Clínica ou consultório", "name": "Clínica da Praça", "days": "12345", "opens": "09:00", "closes": "19:00", "lunch": ["13:00", "14:00"], "saturday": null, "team": ["Dra. Helena", "Dr. Nuno"], "services": [["Primeira consulta", 45, 6000], ["Consulta seguinte", 30, 4500], ["Pedir uma declaração", 0, null]]},
+ "conducao": {"label": "Escola de condução", "name": "Escola Boa Estrada", "days": "123456", "opens": "09:00", "closes": "20:00", "lunch": ["13:00", "14:00"], "saturday": "13:00", "team": ["Vítor", "Ana"], "services": [["Aula de condução", 60, 2500], ["Aula dupla", 120, 4800], ["Preparar o exame", 60, 3000], ["Fazer a inscrição", 0, null]]},
+ "estetica": {"label": "Unhas e estética", "name": "Estúdio Avelã", "days": "23456", "opens": "10:00", "closes": "19:00", "lunch": null, "saturday": null, "team": ["Inês"], "services": [["Manicure", 45, 1500], ["Verniz gel", 60, 2500], ["Pedicure", 60, 2500], ["Depilação de pernas", 45, 2000]]},
+ "explicacoes": {"label": "Explicações e aulas", "name": "Sala Ponto Final", "days": "12345", "opens": "14:00", "closes": "20:00", "lunch": null, "saturday": null, "team": ["Joana"], "services": [["Aula de Matemática", 60, 1800], ["Aula de Português", 60, 1800], ["Preparar o exame", 90, 2700]]},
+ "fisioterapia": {"label": "Fisioterapia e massagem", "name": "Espaço Movimento", "days": "12345", "opens": "09:00", "closes": "20:00", "lunch": ["13:00", "14:00"], "saturday": null, "team": ["Carla"], "services": [["Avaliação", 60, 4500], ["Sessão de fisioterapia", 45, 3500], ["Massagem", 60, 4000]]},
+ "florista": {"label": "Florista", "requests": true, "name": "Flores da Esquina", "days": "123456", "opens": "09:00", "closes": "19:00", "lunch": ["13:00", "15:00"], "saturday": "13:00", "team": ["Equipa"], "services": [["Ramo de flores", 30, null], ["Flores para uma festa", 30, null], ["Entrega em casa", 30, null], ["Outra pergunta", 0, null]]},
+ "fotografia": {"label": "Fotografia", "name": "Estúdio Luz do Norte", "days": "23456", "opens": "10:00", "closes": "19:00", "lunch": ["13:00", "14:00"], "saturday": null, "team": ["Marta"], "services": [["Fotografia tipo passe", 15, 900], ["Sessão de retrato", 60, 9000], ["Sessão de família", 90, 14000], ["Casamento ou festa", 0, null]]},
+ "loja": {"label": "Loja", "requests": true, "name": "Loja do Bairro", "days": "123456", "opens": "10:00", "closes": "19:00", "lunch": null, "saturday": null, "team": ["Equipa"], "services": [["Saber se há um artigo", 0, null], ["Encomendar um artigo", 0, null], ["Levantar uma encomenda", 30, null], ["Trocar ou devolver", 0, null]]},
+ "oficina": {"label": "Oficina de automóveis", "name": "Oficina do Canto", "days": "123456", "opens": "09:00", "closes": "18:30", "lunch": ["12:30", "14:00"], "saturday": "13:00", "team": ["Rui", "Paulo"], "services": [["Revisão", 90, 12000], ["Mudança de óleo", 30, 6500], ["Travões", 120, 14000], ["Diagnóstico", 45, 3500], ["Pedir orçamento", 0, null]]},
+ "bicicletas": {"label": "Oficina de bicicletas", "name": "Oficina da Rua", "days": "123456", "opens": "09:00", "closes": "19:00", "lunch": ["13:00", "15:00"], "saturday": "13:00", "team": ["Rui"], "services": [["Revisão completa", 60, 4500], ["Afinar travões", 30, 2000], ["Trocar pneu", 15, 1200], ["Montar bicicleta nova", 90, 6000]]},
+ "restaurante": {"label": "Restaurante", "requests": true, "openHolidays": true, "name": "Restaurante da Ponte", "days": "234567", "opens": "12:00", "closes": "23:00", "lunch": ["15:00", "19:00"], "saturday": null, "team": ["Equipa"], "services": [["Mesa para 2", 30, null], ["Mesa para 4", 30, null], ["Mesa para 6 ou mais", 30, null], ["Comida para levar", 0, null]]},
+ "treino": {"label": "Treino pessoal", "name": "Treino na Praça", "days": "123456", "opens": "07:00", "closes": "21:00", "lunch": ["13:00", "16:00"], "saturday": "13:00", "team": ["Rafael"], "services": [["Treino individual", 60, 3000], ["Treino a dois", 60, 4500], ["Avaliação física", 45, 2500]]},
+ "veterinario": {"label": "Veterinário", "name": "Veterinária do Jardim", "days": "123456", "opens": "09:00", "closes": "19:30", "lunch": ["13:00", "14:30"], "saturday": "13:00", "team": ["Dra. Sofia", "Dr. Miguel"], "services": [["Consulta", 30, 3500], ["Vacina", 15, 3000], ["Banho e tosquia", 90, 3500], ["Marcar uma cirurgia", 0, null]]},
+ "outro": {"label": "Outro ramo", "name": "O Meu Negócio", "days": "12345", "opens": "09:00", "closes": "18:00", "lunch": ["13:00", "14:00"], "saturday": null, "team": ["Ana"], "services": [["Atendimento", 30, 2000], ["Atendimento longo", 60, 3500], ["Pedir orçamento", 0, null]]}
 };
-// Marcações inventadas: [profissional, início, minutos, nome, serviço]. Deixam espaços livres diferentes em cada dia.
-const DAYS = [
- [[0, "10:00", 50, "Rosa", "Corte, secagem"], [0, "11:30", 80, "Vera", "Corte, secagem"], [0, "14:00", 60, "Amílcar", "Corte"], [0, "16:30", 90, "Joana", "Corte, secagem"], [1, "10:00", 120, "Carla", "Coloração"], [1, "14:30", 150, "Marta", "Coloração"], [1, "18:00", 45, "Luís", "Corte"], [2, "10:30", 60, "Inês", "Manicure"], [2, "12:00", 60, "Beatriz", "Manicure"], [2, "15:00", 60, "Teresa", "Manicure"], [2, "17:30", 60, "Ana", "Manicure"]],
- [[0, "10:30", 45, "Rui", "Corte"], [0, "12:00", 60, "Filipa", "Corte"], [0, "15:00", 120, "Dora", "Corte, secagem"], [1, "11:00", 120, "Paula", "Coloração"], [1, "14:00", 90, "Elsa", "Coloração"], [1, "17:00", 80, "Rita", "Corte, secagem"], [2, "10:00", 60, "Lúcia", "Manicure"], [2, "14:00", 30, "Sara", "Manicure"], [2, "16:00", 90, "Helena", "Manicure"]],
- [[0, "10:00", 120, "Nuno", "Corte"], [0, "14:30", 90, "Olga", "Corte, secagem"], [0, "17:00", 45, "Pedro", "Corte"], [1, "10:30", 150, "Alice", "Coloração"], [1, "15:30", 120, "Berta", "Coloração"], [2, "11:00", 60, "Graça", "Manicure"], [2, "14:00", 60, "Irene", "Manicure"], [2, "16:30", 60, "Célia", "Manicure"]]
-];
+const PEOPLE = ["Rosa", "Amílcar", "Vera", "Luís", "Inês", "Filipe", "Graça", "Nuno", "Carla", "Abel", "Teresa", "Joel"]; // clientes inventados
 
 const minutes = t => +t.slice(0, 2) * 60 + +t.slice(3), clock = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 const price = cents => (cents / 100).toFixed(2).replace('.', ',') + ' €';
-const FROM = minutes(SALON.open[0][0]), TO = minutes(SALON.open.at(-1)[1]);
-
-function nextDays(today) { // os próximos três dias em que o salão de exemplo abre
- const found = [], d = new Date(today);
- while (found.length < 3) { d.setDate(d.getDate() + 1); if (!SALON.closed.includes(d.getDay())) found.push(new Date(d)); }
- return found;
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+function dayName(d, short) {
+ const s = d.toLocaleDateString('pt-PT', {weekday: 'long', day: 'numeric', month: 'long'});
+ return s[0].toUpperCase() + (short ? s.slice(1).replace('-feira', '') : s.slice(1));
 }
-const dayName = d => { const s = d.toLocaleDateString('pt-PT', {weekday: 'long', day: 'numeric', month: 'long'}); return s[0].toUpperCase() + s.slice(1); };
+const fromTrade = trade => { const r = RAMOS[trade]; return {trade, requests: !!r.requests, name: r.name, days: r.days, opens: r.opens, closes: r.closes, lunch: r.lunch, saturday: r.saturday, holidays: !r.openHolidays, team: [...r.team], services: r.services.map(([name, minutes, cents]) => ({name, minutes, cents, who: -1}))}; };
+const askedFirst = (shop, s) => !s.minutes || (s.cents === null && !shop.requests); // a equipa fala com o cliente antes de marcar
 
-// Horas livres de 30 em 30 minutos: dentro do horário, com um profissional que faz o serviço e não está ocupado.
-function freeTimes(day, skill, length, taken = DAYS[day]) {
- const times = [];
- for (let at = FROM; at < TO; at += 30) {
-  if (!SALON.open.some(([a, b]) => at >= minutes(a) && at + length <= minutes(b))) continue;
-  const staff = SALON.staff.findIndex((p, i) => p.skills.includes(skill) && taken.every(([who, start, long]) => who !== i || at + length <= minutes(start) || at >= minutes(start) + long));
-  if (staff >= 0) times.push({at, staff});
+// Feriados nacionais, como em negocio.py. O do concelho acrescenta-se à mão.
+function holiday(d) {
+ const y = d.getFullYear(), a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - (b >> 2) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+ const k = (32 + 2 * (b % 4) + 2 * (c >> 2) - h - c % 4) % 7, n = h + k - 7 * Math.floor((a + 11 * h + 22 * k) / 451) + 114, easter = new Date(y, Math.floor(n / 31) - 1, n % 31 + 1);
+ return ['1/1', '25/4', '1/5', '10/6', '15/8', '5/10', '1/11', '1/12', '8/12', '25/12'].includes(d.getDate() + '/' + (d.getMonth() + 1)) || [-2, 0, 60].some(after => +addDays(easter, after) === +addDays(d, 0));
+}
+function periods(shop, day) { // o horário de um dia da semana; 1 é segunda-feira
+ if (!shop.days.includes(day)) return [];
+ const closes = day === 6 && shop.saturday ? shop.saturday : shop.closes, [leaves, returns] = shop.lunch || [closes, closes];
+ return [[shop.opens, leaves < closes ? leaves : closes], [returns, closes]].filter(([a, b]) => a < b);
+}
+const openHours = (shop, date) => shop.holidays && holiday(date) ? [] : periods(shop, date.getDay() || 7).map(p => p.map(minutes));
+
+// Marcações inventadas, sempre as mesmas para o mesmo dia, que ocupam perto de um terço da agenda.
+function busy(shop, date) {
+ const list = [];
+ shop.team.forEach((_, who) => {
+  const mine = shop.services.filter(s => !askedFirst(shop, s) && (s.who < 0 || s.who === who));
+  let seed = date.getDate() * 971 + date.getMonth() * 3571 + who * 7919 + 1;
+  const next = n => (seed = seed * 16807 % 2147483647) % n;
+  if (mine.length) for (const [from, to] of openHours(shop, date)) for (let at = from; at < to;) {
+   const s = mine[next(mine.length)], person = PEOPLE[next(PEOPLE.length)];
+   if (next(100) < 25 && at + s.minutes <= to) { list.push({who, at, length: s.minutes, name: person, service: s.name}); at += Math.ceil(s.minutes / 30) * 30; } else at += 30;
+  }
+ });
+ return list;
+}
+// Horas de 30 em 30 minutos, dentro do horário, com uma pessoa que faça o serviço e esteja livre.
+function freeTimes(shop, date, service) {
+ const times = [], taken = busy(shop, date);
+ for (const [from, to] of openHours(shop, date)) for (let at = from; at + service.minutes <= to; at += 30) {
+  const who = shop.team.findIndex((_, i) => (service.who < 0 || service.who === i) && taken.every(b => b.who !== i || at + service.minutes <= b.at || at >= b.at + b.length));
+  if (who >= 0) times.push({at, who});
  }
  return times;
 }
+function nextDays(shop, service, today) { // os próximos dias com horas livres; num pedido, os próximos dias abertos
+ const days = [];
+ for (let n = 1; n <= 30 && days.length < 4; n++) { const d = addDays(today, n); if (shop.requests ? openHours(shop, d).length : freeTimes(shop, d, service).length) days.push(d); }
+ return days;
+}
 
-if (typeof document !== 'undefined') {
- const $ = id => document.getElementById(id), days = nextDays(new Date());
- let day = 0, wish = null, booked = null, moving = false;
- const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
- const fill = (key, values = {}) => T[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
- const facts = b => ({salon: SALON.name, hours: SALON.notice, name: b.name, day: dayName(days[b.day]), start: clock(b.at), end: clock(b.at + b.length), price: price(b.cents),
-  services: label(b), lines: fill('service_staff_line', {service: label(b), staff: SALON.staff[b.staff]?.name}), pending: T[moving ? 'pending_move' : 'pending']});
- const label = b => SALON.services[b.service].name + ' (' + SALON.services[b.service].variants[b.variant][0] + ')';
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
 
- function drawSheet(enter) {
-  const root = $('sheet'); root.replaceChildren();
-  root.style.setProperty('--people', SALON.staff.length); root.style.setProperty('--span', TO - FROM);
-  root.append(el('h3', dayName(days[day])), el('b'));
-  SALON.staff.forEach(p => root.append(el('b', p.name)));
-  const place = (e, at, length) => { e.style.top = `calc(${at - FROM}*var(--minute,.82px))`; if (length) e.style.height = `calc(${length}*var(--minute,.82px) - 2px)`; return e; };
-  const lines = el('div', undefined, 'lines'); root.append(lines);
-  for (let at = FROM; at <= TO; at += 60) lines.append(place(el('span', at < TO ? clock(at) : ''), at));
-  SALON.staff.forEach((p, i) => {
-   const lane = el('div', undefined, 'lane'); lane.style.gridColumn = i + 2; root.append(lane);
-   SALON.open.slice(1).forEach(([from], k) => { const end = minutes(SALON.open[k][1]); lane.append(place(el('div', undefined, 'pause'), end, minutes(from) - end)); });
-   DAYS[day].filter(b => b[0] === i).forEach(([, start, length, who, what]) => lane.append(place(el('div', length < 60 ? who : `${who}\n${what}`, 'busy'), minutes(start), length)));
-   for (const [b, cls] of [[booked, 'mine'], [wish?.at && wish, 'maybe']])
-    if (b && b.day === day && b.staff === i) lane.append(place(el('div', `${clock(b.at)} ${b.name}`, 'busy ' + cls + (enter && cls === 'mine' ? ' enter' : '')), b.at, b.length));
-  });
- }
-
- const talk = $('talk');
- function say(text, who) { talk.append(el('p', text, 'msg' + (who ? ' me' : ''))); }
- // Cada passo mostra as suas opções; escolher uma escreve-a como mensagem do cliente e tira as restantes.
+// A conversa. changed() recebe {held}, {booked}, {request} ou nada, para a página mostrar a agenda ao lado.
+function chat(box, shop, changed = () => {}) {
+ let wish = null, booked = null, moving = false, tapped = false;
+ box.replaceChildren();
+ const fill = (key, values) => T[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
+ const facts = b => ({salon: shop.name, hours: 12, name: b.name, day: b.date && dayName(b.date), start: clock(b.at), end: clock(b.at + b.service.minutes), price: price(b.service.cents),
+  services: fill('service_line', {service: b.service.name}), lines: fill('service_staff_line', {service: b.service.name, staff: shop.team[b.who]}), pending: T[moving ? 'pending_move' : 'pending']});
+ const say = (text, customer) => box.append(el('p', text.trim(), customer ? 'msg cliente' : 'msg'));
+ function settle(control) { if (!tapped) { box.scrollTop = 0; return; } box.scrollTop = box.scrollHeight; control.focus({preventScroll: true}); }
+ // Cada passo mostra as suas opções; tocar numa escreve-a como mensagem do cliente e tira as outras.
  function offer(list) {
-  const box = el('div', undefined, 'options'), first = talk.querySelectorAll('.me').length === 1;
-  list.forEach(([text, act]) => { const b = el('button', text); b.type = 'button'; b.onclick = () => { box.remove(); say(text, true); act(); }; box.append(b); });
-  talk.append(box); show(box.querySelector('button'), !first);
-  return box;
+  const options = el('div', undefined, 'opcoes');
+  for (const [title, act, detail] of list) {
+   const b = el('button', title); b.type = 'button'; if (detail) b.append(el('span', detail));
+   b.onclick = () => { tapped = true; options.remove(); say(title, true); act(); };
+   options.append(b);
+  }
+  box.append(options); settle(options.firstElementChild);
  }
- function show(control, focus) { talk.scrollTop = talk.scrollHeight; if (focus) control.focus({preventScroll: true}); }
-
- const start = text => { if (text) say(text); offer(Object.entries(SALON.services).map(([id, s]) => [s.name, () => variant(id)])); };
- function variant(service) {
-  const s = SALON.services[service];
-  say(fill(s.skill === 'nails' ? 'variant_tap' : 'variant_hair_tap', {service: s.name}));
-  offer(Object.entries(s.variants).map(([id, [name, length, cents]]) => [`${name[0].toUpperCase() + name.slice(1)}, ${price(cents)}`, () => { wish = {service, variant: id, length, cents, name: ''}; askDay(); }]));
+ function start(text) {
+  wish = null; say(text + T[shop.requests ? 'menu_open_tap' : 'menu_tap']);
+  offer([...shop.services.map(s => [s.name, () => pick(s), s.cents !== null ? price(s.cents) : shop.requests ? '' : T.consultation.replace(' · ', '')]), [T.opt_help, () => team({})]]);
  }
- function askDay(text) { say((text ? text + '\n\n' : '') + T.day_tap); offer(days.map((d, i) => [dayName(d), () => { wish.day = day = i; drawSheet(); wish.name ? times() : askName(); }])); }
+ const pick = service => { wish = {service, name: ''}; if (askedFirst(shop, service)) team(wish); else askDay(''); };
+ function team(request) { // daqui em diante responde uma pessoa: a demonstração acaba
+  say(T.handover); changed({request});
+  const again = el('button', 'Começar outra vez', 'outra'); again.type = 'button';
+  again.onclick = () => { box.replaceChildren(); changed({}); start(fill('intro', {salon: shop.name})); };
+  box.append(again); settle(again);
+ }
+ function askDay(text) {
+  const days = nextDays(shop, wish.service, new Date());
+  if (!days.length) return team(wish);
+  say(text + T.day_tap); offer(days.map(d => [dayName(d, true), () => { wish.date = d; wish.name ? times() : askName(); }]));
+ }
  function askName() {
-  say(fill('name', {day: dayName(days[wish.day])}));
-  const box = el('div', undefined, 'options'), form = el('form'), name = el('input'), send = el('button', 'Enviar', 'go');
+  say(fill(shop.requests ? 'name_open' : 'name', facts(wish)));
+  const form = el('form', undefined, 'opcoes'), name = el('input'), send = el('button', 'Enviar');
   name.setAttribute('aria-label', 'Nome para a marcação'); name.placeholder = 'O seu nome'; name.required = true; name.maxLength = 30; name.autocomplete = 'off';
-  form.append(name, send); box.append(form); talk.append(box); show(name, true);
-  form.onsubmit = e => { e.preventDefault(); const text = name.value.trim(); if (!text) return; box.remove(); say(text, true); wish.name = text; times(); };
+  form.append(name, send); box.append(form); settle(name);
+  form.onsubmit = e => { e.preventDefault(); const text = name.value.trim(); if (!text) return; form.remove(); say(text, true); wish.name = text; shop.requests ? team(wish) : times(); };
  }
  function times() {
-  const found = freeTimes(wish.day, SALON.services[wish.service].skill, wish.length), other = [T.opt_other_day, () => askDay()];
-  if (!found.length) { say(fill('no_slots_tap', facts(wish))); return offer([other]); }
-  say(fill('offers', facts({...wish, at: 0, staff: 0})));
-  offer([...found.slice(0, 8).map(f => [clock(f.at), () => { Object.assign(wish, f); drawSheet(); check(); }]), other]);
+  say(fill('offers_tap', facts(wish)));
+  offer([...freeTimes(shop, wish.date, wish.service).slice(0, 6).map(f => [fill('at', {start: clock(f.at)}), () => { Object.assign(wish, f); check(); }]), [T.opt_other_day, () => askDay('')]]);
  }
  function check() {
-  say(fill('held_tap', facts(wish)));
+  say(fill('held_tap', facts(wish))); changed({held: wish, booked});
   offer([[T.opt_confirm, () => {
-   const old = moving && booked; booked = wish; wish = null; moving = false; drawSheet(true);
-   done((old ? fill('moved', facts(old)) + '\n\n' : '') + fill('confirmed', facts(booked)) + '\n\n' + fill('change_hint_tap', facts(booked)));
-  }], [T.opt_cancel, () => {
-   const kept = moving; wish = null; moving = false; if (kept) day = booked.day; drawSheet();
-   kept ? done(fill('kept', facts(booked))) : start(T.released_tap + '\n\n' + T.menu_tap);
+   const old = moving && booked; booked = wish; wish = null; moving = false; changed({booked});
+   done((old ? fill('moved', facts(old)) : '') + fill('confirmed', facts(booked)) + fill('change_hint_tap', facts(booked)));
+  }], [moving ? T.opt_keep : T.opt_cancel, () => {
+   const kept = moving; wish = null; moving = false; changed({booked});
+   kept ? done(fill('kept', facts(booked))) : start(T.released_tap);
   }]]);
  }
  function done(text) {
   say(text);
-  offer([[T.opt_move, () => { moving = true; wish = {...booked, at: null}; askDay(fill('move', facts(booked))); }],
-   [T.opt_unbook, () => { say(fill('unbook_tap', facts(booked))); offer([[T.opt_unbook_yes, () => { const was = facts(booked); booked = null; drawSheet(); start(fill('unbooked_tap', was) + '\n\n' + T.menu_tap); }], [T.opt_keep, () => done(fill('kept', facts(booked)))]]); }]]);
+  offer([[T.opt_move, () => { moving = true; wish = {service: booked.service, name: booked.name}; askDay(fill('move', facts(booked))); }],
+   [T.opt_unbook, () => { say(fill('unbook_tap', facts(booked))); offer([[T.opt_unbook_yes, () => { const was = facts(booked); booked = null; changed({}); start(fill('unbooked_tap', was)); }], [T.opt_keep, () => done(fill('kept', facts(booked)))]]); }]]);
  }
- drawSheet(); say('Olá, queria marcar', true); start(fill('intro', {salon: SALON.name}) + '\n\n' + T.menu_tap);
- talk.scrollTop = 0;
+ start(fill('intro', {salon: shop.name}));
 }
-if (typeof module !== 'undefined') module.exports = {freeTimes, nextDays, DAYS, SALON};
+
+// A agenda de um dia, uma coluna por pessoa, com a marcação do visitante a amarelo.
+function sheet(box, shop, date, {held, booked}) {
+ const hours = openHours(shop, date), from = Math.floor(hours[0][0] / 60) * 60, to = Math.ceil(hours.at(-1)[1] / 60) * 60;
+ box.replaceChildren(); box.style.setProperty('--pessoas', shop.team.length); box.style.setProperty('--minutos', to - from);
+ box.append(el('h2', dayName(date)), el('b')); shop.team.forEach(name => box.append(el('b', name)));
+ const place = (e, at, length) => { e.style.setProperty('--em', at - from); if (length) e.style.setProperty('--dura', length); return e; };
+ const lines = el('div', undefined, 'horas'); box.append(lines);
+ for (let at = from; at < to; at += 60) lines.append(place(el('span', clock(at)), at));
+ shop.team.forEach((_, who) => {
+  const lane = el('div', undefined, 'coluna'); lane.style.gridColumn = who + 2; box.append(lane);
+  let shut = from; for (const [a, b] of [...hours, [to, to]]) { if (a > shut) lane.append(place(el('div', undefined, 'fechado'), shut, a - shut)); shut = b; }
+  for (const b of busy(shop, date).filter(b => b.who === who)) lane.append(place(el('div', b.length < 60 ? b.name : b.name + '\n' + b.service, 'marca'), b.at, b.length));
+  for (const [b, cls] of [[booked, 'sua'], [held, 'talvez']]) if (b && b.who === who && +b.date === +date) lane.append(place(el('div', clock(b.at) + ' ' + b.name, 'marca ' + cls), b.at, b.service.minutes));
+ });
+}
+
+// O que a conversa deixou feito, numa frase para a equipa.
+function outcome(box, shop, {held, booked, request}, empty) {
+ const b = held || booked || request;
+ if (!b) return box.replaceChildren(empty);
+ const when = b.date ? dayName(b.date, true) + (b.who === undefined ? '' : ', ' + clock(b.at)) + ', ' + b.name : b.service ? b.service.name : 'Quer falar com uma pessoa';
+ const what = b.who !== undefined ? `${b.service.name} com ${shop.team[b.who]}, ${b.service.minutes} minutos` : b.date ? b.service.name : '';
+ box.replaceChildren(held ? 'Guardada na agenda até confirmar' : booked ? 'Marcada na agenda' : 'Pedido entregue à equipa', el('b', when), what);
+}
+
+// Página principal: cada ramo abre a sua conversa.
+for (const row of document.querySelectorAll('details[data-ramo]')) {
+ const open = () => {
+  if (!row.open || row.dataset.ready) return;
+  row.dataset.ready = 1;
+  const shop = fromTrade(row.dataset.ramo), note = row.querySelector('.ficou'), empty = note.textContent;
+  chat(row.querySelector('.conversa'), shop, state => outcome(note, shop, state, empty));
+ };
+ row.addEventListener('toggle', open); open();
+}
