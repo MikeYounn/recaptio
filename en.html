@@ -4,24 +4,25 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Recaptio: answers your business's WhatsApp</title>
-<meta name="description" content="Recaptio replies to whoever writes to your business on WhatsApp, books them in and calls your team when a person is needed. Set yours up in just a few minutes and try it now.">
+<meta name="description" content="Recaptio replies to everyone who messages your business on WhatsApp, books them in and alerts your team when a person is needed. Set yours up in just a few minutes and try it now.">
 <meta name="theme-color" content="#f7bd1f">
 <meta property="og:title" content="Recaptio: answers your business's WhatsApp">
-<meta property="og:description" content="Replies to whoever writes, books them in and calls your team when a person is needed. Try it with your own business.">
+<meta property="og:description" content="Replies to everyone who messages you, books them in and alerts your team when a person is needed. Try it with your own business.">
 <meta property="og:url" content="https://recaptio.app/en.html">
 <meta property="og:image" content="https://recaptio.app/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
-<link rel="alternate" hreflang="pt" href="https://recaptio.app/"><link rel="alternate" hreflang="en" href="https://recaptio.app/en.html">
+<link rel="alternate" hreflang="pt" href="https://recaptio.app/"><link rel="alternate" hreflang="en" href="https://recaptio.app/en.html"><link rel="canonical" href="https://recaptio.app/en.html">
+<link rel="prefetch" href="configurar.js">
 <link rel="icon" href="icone.png"><link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <a class="saltar" href="#conteudo">Skip to the content</a>
 <header class="topo">
 <a class="marca" href="#conteudo" aria-label="Recaptio, top of the page"><img src="logo-tinta.webp" width="400" height="92" alt="Recaptio"></a>
-<a class="lingua" href="index.html" lang="pt-PT" hreflang="pt">Português</a>
+<div class="linguas"><a class="lingua" href="index.html" lang="pt-PT" hreflang="pt" aria-label="PT, Português"><img src="bandeira-pt.svg" width="30" height="20" alt="">PT</a><a class="lingua" lang="en" aria-current="true" aria-label="EN, English"><img src="bandeira-uk.svg" width="30" height="20" alt="">EN</a></div>
 <nav aria-label="Page"><a href="#semana">After hours</a><a href="#ramos">Your trade</a><a href="#equipa">For your team</a><a href="#versoes">Prices</a><a href="#contacto">Contact</a></nav>
 </header>
 
@@ -29,12 +30,12 @@
 <section class="porta">
 <img class="letreiro" src="back-soon.webp" width="1800" height="487" alt="Hand-painted sign: back soon.">
 <h1>While the door says this, Recaptio answers on WhatsApp.</h1>
-<div><p>It replies to whoever writes, books them in and calls your team when a person is needed. In English and in Portuguese.</p>
-<p class="seguir"><a class="botao" href="setup.html">Set up mine</a><a href="#ramos">See a conversation</a></p></div>
+<div><p>It replies to everyone who messages you, books them in and alerts your team when a person is needed. In English and in Portuguese.</p>
+<p class="seguir"><a class="botao" href="setup.html">Set mine up</a><a href="#ramos">See a conversation</a></p></div>
 </section>
 
 <section class="semana" id="semana">
-<h2>The shop opens 44 hours a week. A&nbsp;week has 168.</h2>
+<h2>The shop is open 44 hours a week. A&nbsp;week has 168.</h2>
 <p>In the other 124 your customers keep writing, and Recaptio replies.</p>
 <div class="regua" aria-hidden="true"><div><span style="--em:0">0h</span><span style="--em:6">6h</span><span style="--em:9">9h</span><span style="--em:13">13h</span><span style="--em:15">15h</span><span style="--em:19">19h</span><span style="--em:24">24h</span></div></div>
 <ol>
@@ -50,16 +51,16 @@
 </section>
 
 <section class="ramos" id="ramos">
-<h2>For anyone whose customers write on WhatsApp.</h2>
-<details name="ramo" data-ramo="oficina"><summary><strong>Garages</strong><span>Books the service and says what it costs.</span><em></em></summary>
+<h2>For anyone whose customers message them on WhatsApp.</h2>
+<details name="ramo" data-ramo="oficina" open><summary><strong>Garages</strong><span>Books the service and says what it costs.</span><em></em></summary>
 <div class="aberto"><p class="ficou" role="status">Tap the replies. What gets booked shows up here.</p><div><div class="conversa" role="log" aria-label="Example conversation with a garage"></div><small>Demonstration. No message is sent.</small></div></div></details>
-<details name="ramo" data-ramo="clinica" open><summary><strong>Clinics</strong><span>Books the appointment and says who it's with.</span><em></em></summary>
+<details name="ramo" data-ramo="clinica"><summary><strong>Clinics</strong><span>Books the appointment and says who it's with. Talk to us before you start.</span><em></em></summary>
 <div class="aberto"><p class="ficou" role="status">Tap the replies. What gets booked shows up here.</p><div><div class="conversa" role="log" aria-label="Example conversation with a clinic"></div><small>Demonstration. No message is sent.</small></div></div></details>
 <details name="ramo" data-ramo="conducao"><summary><strong>Driving schools</strong><span>Books the lesson with whichever instructor is free.</span><em></em></summary>
 <div class="aberto"><p class="ficou" role="status">Tap the replies. What gets booked shows up here.</p><div><div class="conversa" role="log" aria-label="Example conversation with a driving school"></div><small>Demonstration. No message is sent.</small></div></div></details>
-<details name="ramo" data-ramo="restaurante"><summary><strong>Restaurants</strong><span>Takes the table request and calls the team.</span><em></em></summary>
+<details name="ramo" data-ramo="restaurante"><summary><strong>Restaurants</strong><span>Takes the table request and alerts the team.</span><em></em></summary>
 <div class="aberto"><p class="ficou" role="status">Tap the replies. The request shows up here, as your team gets it.</p><div><div class="conversa" role="log" aria-label="Example conversation with a restaurant"></div><small>Demonstration. No message is sent.</small></div></div></details>
-<details name="ramo" data-ramo="florista"><summary><strong>Florists and shops</strong><span>Asks what they need and calls the team.</span><em></em></summary>
+<details name="ramo" data-ramo="florista"><summary><strong>Florists and shops</strong><span>Asks what they need and alerts the team.</span><em></em></summary>
 <div class="aberto"><p class="ficou" role="status">Tap the replies. The request shows up here, as your team gets it.</p><div><div class="conversa" role="log" aria-label="Example conversation with a florist"></div><small>Demonstration. No message is sent.</small></div></div></details>
 <details name="ramo" data-ramo="explicacoes"><summary><strong>Tutoring</strong><span>Books the lesson and moves it when asked.</span><em></em></summary>
 <div class="aberto"><p class="ficou" role="status">Tap the replies. What gets booked shows up here.</p><div><div class="conversa" role="log" aria-label="Example conversation with a tutoring centre"></div><small>Demonstration. No message is sent.</small></div></div></details>
@@ -92,14 +93,14 @@
 <h2>Two versions, the same Recaptio.</h2>
 <div>
 <h3>Starter</h3>
-<p class="preco-grande"><b data-preco="mes">to be agreed</b> a month</p>
-<ul><li>You do the setup yourself, on this site.</li><li>We connect your business's WhatsApp with you.</li><li>Calendar, conversations and a panel for your team.</li></ul>
-<p class="seguir"><a class="botao claro" href="setup.html">Set up mine</a></p>
+<p class="preco-grande"><b data-preco="mes">€29</b> a month</p>
+<ul><li>Do the setup yourself, on this site.</li><li>We connect your business's WhatsApp with you.</li><li>A panel for your team, with the conversations and, if you book times, the calendar.</li></ul>
+<p class="seguir"><a class="botao claro" href="setup.html">Set mine up</a></p>
 </div>
 <div>
 <h3>Plus</h3>
-<p class="preco-grande"><b data-preco="plus">to be agreed</b> once, and then <b data-preco="mes">to be agreed</b> a month</p>
-<ul><li>Tell us how you work and we do the whole setup for you.</li><li>We connect your business's WhatsApp with you.</li><li>Calendar, conversations and a panel for your team.</li></ul>
+<p class="preco-grande"><b data-preco="plus">€199</b> once, and then <b data-preco="mes">€29</b> a month</p>
+<ul><li>Tell us how you work and we do the whole setup for you.</li><li>We connect your business's WhatsApp with you.</li><li>A panel for your team, with the conversations and, if you book times, the calendar.</li></ul>
 <p class="seguir"><a class="botao claro" href="setup.html#plus">Ask for Plus</a></p>
 </div>
 <p class="nota">Sending an order costs nothing and doesn't oblige you to buy. These prices are final, with no VAT to add. Everything is agreed in writing before we start.</p>
@@ -111,12 +112,14 @@
 <div><dt>Do customers know they aren't talking to a person?</dt><dd>They do. The first message says it's an automated assistant, and they can always ask for the team.</dd></div>
 <div><dt>What about customers who struggle with their phone?</dt><dd>They get short sentences, one question at a time, with buttons to tap. Anyone who prefers can type.</dd></div>
 <div><dt>Which language does it speak to my customers?</dt><dd>It starts in Portuguese, and the first message tells them to type ENGLISH to go on in English. If most of your customers speak English, tell us and it starts in English. The team's panel works in both languages too.</dd></div>
-<div><dt>Does it book tables and take orders?</dt><dd>For restaurants, florists and shops it takes the request and passes it to your team, who confirm. It books services that have a length and a price by itself.</dd></div>
+<div><dt>Does it book tables and take orders?</dt><dd>For restaurants, florists and shops it takes the request and passes it to your team, who confirm. It books services with a set length and price on its own.</dd></div>
 <div><dt>Does it connect to the calendar I already use?</dt><dd>Not yet. Recaptio has its own calendar, where your team can also book and cancel.</dd></div>
 <div><dt>Can customers change or cancel?</dt><dd>Yes, up to 12 hours before. After that, the request goes to your team.</dd></div>
 <div data-se="pagar" hidden><dt>How do I pay?</dt><dd data-formas></dd></div>
-<div><dt>Does WhatsApp charge anything?</dt><dd>Meta, which owns WhatsApp, gives each number a thousand free replies a month and charges for the rest. Your business pays Meta directly.</dd></div>
-<div><dt>What if I want to leave Recaptio?</dt><dd>You keep a copy of your customers, bookings and conversations, in a file that opens in Excel. Then we delete everything.</dd></div>
+<div><dt>Can I use the number I already have on WhatsApp?</dt><dd>Yes, but that number's account in the app has to be deleted first, and its old conversations are lost. The shop's landline or a new number is simplest: the WhatsApp you already use stays as it is. We choose with you.</dd></div>
+<div><dt>Does WhatsApp charge anything?</dt><dd>Meta, which owns WhatsApp, gives each number a thousand free replies a month and charges for the rest. Your business pays Meta directly. Without a card on your Meta account, the replies stop after the thousand.</dd></div>
+<div><dt>What doesn't it do yet?</dt><dd>It doesn't send reminders. It doesn't listen to voice notes or look at photos: it alerts your team, who only see that they arrived. And WhatsApp only lets your team reply within 24 hours of the customer's last message.</dd></div>
+<div><dt>What if I want to leave Recaptio?</dt><dd>You can keep a copy of your customers, bookings and conversations, in a file that opens in Excel. Then we delete everything except the invoices, which the law makes us keep. Safety copies are gone within 30 days at most.</dd></div>
 <div><dt>What happens to what I type in the setup?</dt><dd>It stays in your browser until you decide to go ahead. Only then do we receive it.</dd></div>
 </dl>
 </section>
@@ -124,7 +127,7 @@
 <section class="ate" id="contacto">
 <img src="see-you.webp" width="900" height="324" loading="lazy" alt="Hand-painted sign: see you.">
 <div><h2 class="so-leitor">Contact</h2><p>Tell us what business you have and what your customers ask you. A person replies, in English or in Portuguese.</p>
-<p class="contactos"><span id="whatsapp">[WhatsApp number to fill in]</span><span id="email">[email to fill in]</span></p></div>
+<p class="contactos"><span id="whatsapp">WhatsApp: +351915864119</span><span id="email">Email: recaptiocontact@proton.me</span></p></div>
 </section>
 </main>
 <footer class="rodape"><span>Recaptio, being tested in Portugal. Example businesses and conversations.</span><a href="legal-en.html#privacidade">Privacy</a><a href="legal-en.html#termos">Terms</a></footer>

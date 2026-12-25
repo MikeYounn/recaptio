@@ -5,17 +5,18 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Set up Recaptio for your business</title>
-<meta name="description" content="Choose your trade, correct the services and prices and try the conversation with your own business. It's free and needs no account.">
+<meta name="description" content="Choose your trade, correct the services and prices and try the conversation with your own business. Trying it is free and needs no account.">
 <meta name="theme-color" content="#f7bd1f">
 <meta property="og:title" content="Set up Recaptio for your business">
-<meta property="og:description" content="Choose your trade, correct the services and prices and try the conversation with your own business. It's free and needs no account.">
+<meta property="og:description" content="Choose your trade, correct the services and prices and try the conversation with your own business. Trying it is free and needs no account.">
 <meta property="og:url" content="https://recaptio.app/setup.html">
 <meta property="og:image" content="https://recaptio.app/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
-<link rel="alternate" hreflang="pt" href="https://recaptio.app/configurar.html"><link rel="alternate" hreflang="en" href="https://recaptio.app/setup.html">
+<link rel="alternate" hreflang="pt" href="https://recaptio.app/configurar.html"><link rel="alternate" hreflang="en" href="https://recaptio.app/setup.html"><link rel="canonical" href="https://recaptio.app/setup.html">
+<link rel="preload" href="demo.js" as="script"><link rel="preload" href="configurar.js" as="script">
 <link rel="icon" href="icone.png"><link rel="stylesheet" href="estilo.css">
 </head>
 <body class="configurar" data-passo="1">
@@ -23,7 +24,7 @@
 
 <header class="passos">
 <a class="marca" href="en.html" aria-label="Recaptio, back to the start"><img src="logo-tinta.webp" width="400" height="92" alt="Recaptio"></a>
-<a class="lingua" href="configurar.html" lang="pt-PT" hreflang="pt">Português</a>
+<div class="linguas"><a class="lingua" href="configurar.html" lang="pt-PT" hreflang="pt" aria-label="PT, Português"><img src="bandeira-pt.svg" width="30" height="20" alt="">PT</a><a class="lingua" lang="en" aria-current="true" aria-label="EN, English"><img src="bandeira-uk.svg" width="30" height="20" alt="">EN</a></div>
 <div class="tempo"><p class="relogio" id="relogio" role="timer" aria-label="Setup time">0:00</p><p id="desde">The clock starts with your first answer.</p></div>
 <ol class="senhas" id="passos">
 <li><button class="senha" type="button" data-ir="1"><b>1</b><span><strong>Your business</strong><small>to do</small></span></button></li>
@@ -41,7 +42,7 @@
 
 <section data-passo="1">
 <h1 tabindex="-1">What business do you have?</h1>
-<p class="sobre">Choose your trade and we fill in the rest with what is most usual. You only correct what is different.</p>
+<p class="sobre">Choose your trade and we fill in the rest with what is most usual. Correct only what is different. The clock just measures the time: there's no hurry.</p>
 <div class="campo"><label for="ramo">Trade</label><select id="ramo"><option value="">Choose here</option></select><p class="erro" id="erro-ramo"></p></div>
 <div class="campo"><label for="nome">Business name, as your customers know it</label><input id="nome" type="text" maxlength="40" autocomplete="organization"><p class="erro" id="erro-nome"></p></div>
 <div id="horario">
@@ -49,8 +50,8 @@
 <div class="semanas" id="dias"><label><input type="checkbox" value="1"><span>Mon</span></label><label><input type="checkbox" value="2"><span>Tue</span></label><label><input type="checkbox" value="3"><span>Wed</span></label><label><input type="checkbox" value="4"><span>Thu</span></label><label><input type="checkbox" value="5"><span>Fri</span></label><label><input type="checkbox" value="6"><span>Sat</span></label><label><input type="checkbox" value="7"><span>Sun</span></label></div>
 <p class="erro" id="erro-dias"></p></fieldset>
 <div class="campo horario"><label>Opens at <select id="abre" class="hora"></select></label><label>Closes at <select id="fecha" class="hora"></select></label><p class="erro" id="erro-horas"></p></div>
-<div class="campo horario"><label class="sim"><input id="almoco" type="checkbox"> Closes for lunch</label><span id="almoco-horas"><label>from <select id="sai" class="hora"></select></label><label>to <select id="volta" class="hora"></select></label></span><p class="erro" id="erro-almoco"></p></div>
-<div class="campo horario" id="linha-sabado"><label class="sim"><input id="sabado" type="checkbox"> Closes at another time on Saturdays</label><span id="sabado-horas"><label>at <select id="sabado-fecha" class="hora"></select></label></span><p class="erro" id="erro-sabado"></p></div>
+<div class="campo horario"><label class="sim"><input id="almoco" type="checkbox"> Closes for lunch</label><span id="almoco-horas"><label>from <select id="sai" aria-label="Lunch, from" class="hora"></select></label><label>to <select id="volta" aria-label="Lunch, to" class="hora"></select></label></span><p class="erro" id="erro-almoco"></p></div>
+<div class="campo horario" id="linha-sabado"><label class="sim"><input id="sabado" type="checkbox"> Closes at another time on Saturdays</label><span id="sabado-horas"><label>at <select id="sabado-fecha" aria-label="Saturday, closes at" class="hora"></select></label></span><p class="erro" id="erro-sabado"></p></div>
 <div class="campo horario"><label class="sim"><input id="feriados" type="checkbox"> Closes on national holidays</label></div>
 </div>
 <fieldset class="campo" id="equipa"><legend>Who serves customers</legend>
@@ -58,7 +59,7 @@
 <div id="pessoas"></div>
 <button class="ligacao" type="button" id="juntar-pessoa">Add a person</button>
 <p class="erro" id="erro-pessoas"></p></fieldset>
-<p class="seguir"><button class="botao" type="submit">Continue</button><span>You can change everything later.</span></p>
+<p class="seguir"><button class="botao" type="submit">Continue</button><span>You can change the hours, the team and the prices later.</span></p>
 </section>
 
 <section data-passo="2" hidden>
@@ -74,25 +75,25 @@
 </section>
 
 <section data-passo="3" hidden>
-<h1 tabindex="-1">Try it. Your&nbsp;booking lands here.</h1>
-<p class="sobre">The other bookings are invented, so the calendar isn't empty.</p>
+<h1 tabindex="-1" id="titulo-experimentar">Try it. Your&nbsp;booking lands here.</h1>
+<p class="sobre" id="sobre-agenda">The other bookings are invented, so the calendar isn't empty.</p>
 <p class="ficou" id="ficou" role="status"></p>
 <div class="folha" id="agenda" tabindex="0" role="group" aria-label="Example calendar"></div>
-<p class="seguir"><button class="botao" type="submit">It's how I want it</button><button class="ligacao" type="button" data-ir="2">Correct the services</button></p>
+<p class="seguir"><button class="botao" type="submit">That's how I want it</button><button class="ligacao" type="button" data-ir="2">Correct the services</button></p>
 </section>
 
 <section data-passo="4" hidden>
 <h1 tabindex="-1">Which version would you like?</h1>
 <p class="sobre">Sending the order costs nothing and doesn't oblige you to buy. We reply and agree when to start.</p>
 <fieldset class="campo versoes-escolha"><legend class="so-leitor">Version</legend>
-<label><input type="radio" name="versao" value="inicial" id="versao-inicial"><span><strong>Starter</strong><em><b data-preco="mes">to be agreed</b> a month</em>We use the setup you've just made and connect WhatsApp with you.</span></label>
-<label><input type="radio" name="versao" value="plus" id="versao-plus"><span><strong>Plus</strong><em><b data-preco="plus">to be agreed</b> once, and then <b data-preco="mes">to be agreed</b> a month</em>We do the whole setup for you: tell us how you work and we hand it over ready.</span></label>
+<label><input type="radio" name="versao" value="inicial" id="versao-inicial"><span><strong>Starter</strong><em><b data-preco="mes">€29</b> a month</em>We use the setup you've just made and connect WhatsApp with you.</span></label>
+<label><input type="radio" name="versao" value="plus" id="versao-plus"><span><strong>Plus</strong><em><b data-preco="plus">€199</b> once, and then <b data-preco="mes">€29</b> a month</em>We do the whole setup for you: tell us how you work and we hand it over ready.</span></label>
 </fieldset>
-<p id="falta" hidden>The setup isn't finished yet. <button class="ligacao" type="button" data-ir="3">Go on filling it in</button></p>
+<p id="falta" hidden>The setup isn't finished yet. <button class="ligacao" type="button" data-ir="3">Carry on filling it in</button></p>
 <div id="enviar">
 <div id="ja" hidden>
 <h2>Open your panel now</h2>
-<p>It works right away, with your details, to try with your team. It's free. When you want to receive customers, we connect WhatsApp with you.</p>
+<p>It works right away, with your details, to try with your team. It's free: it only asks for a phone or email and a password. When you're ready for real customers, we connect WhatsApp with you. A number that isn't on WhatsApp yet is simplest.</p>
 <p class="seguir"><a class="botao" id="por-painel">Open my panel</a></p>
 </div>
 <h2 id="titulo-pedido">The order you will send</h2>

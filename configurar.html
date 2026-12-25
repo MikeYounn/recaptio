@@ -5,17 +5,18 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Configurar o Recaptio para o seu negócio</title>
-<meta name="description" content="Escolha o ramo, corrija os serviços e os preços e experimente a conversa com os dados do seu negócio. É grátis e não pede registo.">
+<meta name="description" content="Escolha o ramo, corrija os serviços e os preços e experimente a conversa com os dados do seu negócio. Experimentar é grátis e não pede registo.">
 <meta name="theme-color" content="#f7bd1f">
 <meta property="og:title" content="Configurar o Recaptio para o seu negócio">
-<meta property="og:description" content="Escolha o ramo, corrija os serviços e os preços e experimente a conversa com os dados do seu negócio. É grátis e não pede registo.">
+<meta property="og:description" content="Escolha o ramo, corrija os serviços e os preços e experimente a conversa com os dados do seu negócio. Experimentar é grátis e não pede registo.">
 <meta property="og:url" content="https://recaptio.app/configurar.html">
 <meta property="og:image" content="https://recaptio.app/partilha.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_PT">
-<link rel="alternate" hreflang="pt" href="https://recaptio.app/configurar.html"><link rel="alternate" hreflang="en" href="https://recaptio.app/setup.html">
+<link rel="alternate" hreflang="pt" href="https://recaptio.app/configurar.html"><link rel="alternate" hreflang="en" href="https://recaptio.app/setup.html"><link rel="canonical" href="https://recaptio.app/configurar.html">
+<link rel="preload" href="demo.js" as="script"><link rel="preload" href="configurar.js" as="script">
 <link rel="icon" href="icone.png"><link rel="stylesheet" href="estilo.css">
 </head>
 <body class="configurar" data-passo="1">
@@ -23,7 +24,7 @@
 
 <header class="passos">
 <a class="marca" href="index.html" aria-label="Recaptio, voltar ao início"><img src="logo-tinta.webp" width="400" height="92" alt="Recaptio"></a>
-<a class="lingua" href="setup.html" lang="en" hreflang="en">English</a>
+<div class="linguas"><a class="lingua" lang="pt-PT" aria-current="true" aria-label="PT, Português"><img src="bandeira-pt.svg" width="30" height="20" alt="">PT</a><a class="lingua" href="setup.html" lang="en" hreflang="en" aria-label="EN, English"><img src="bandeira-uk.svg" width="30" height="20" alt="">EN</a></div>
 <div class="tempo"><p class="relogio" id="relogio" role="timer" aria-label="Tempo de configuração">0:00</p><p id="desde">O relógio começa na primeira resposta.</p></div>
 <ol class="senhas" id="passos">
 <li><button class="senha" type="button" data-ir="1"><b>1</b><span><strong>O seu negócio</strong><small>por fazer</small></span></button></li>
@@ -41,7 +42,7 @@
 
 <section data-passo="1">
 <h1 tabindex="-1">Que negócio tem?</h1>
-<p class="sobre">Escolha o ramo e preenchemos o resto com o mais habitual. Só corrige o que for diferente.</p>
+<p class="sobre">Escolha o ramo e preenchemos o resto com o mais habitual. Corrija só o que for diferente. O relógio só mede o tempo: não há pressa.</p>
 <div class="campo"><label for="ramo">Ramo</label><select id="ramo"><option value="">Escolha aqui</option></select><p class="erro" id="erro-ramo"></p></div>
 <div class="campo"><label for="nome">Nome do negócio, como os clientes o conhecem</label><input id="nome" type="text" maxlength="40" autocomplete="organization"><p class="erro" id="erro-nome"></p></div>
 <div id="horario">
@@ -49,8 +50,8 @@
 <div class="semanas" id="dias"><label><input type="checkbox" value="1"><span>Seg</span></label><label><input type="checkbox" value="2"><span>Ter</span></label><label><input type="checkbox" value="3"><span>Qua</span></label><label><input type="checkbox" value="4"><span>Qui</span></label><label><input type="checkbox" value="5"><span>Sex</span></label><label><input type="checkbox" value="6"><span>Sáb</span></label><label><input type="checkbox" value="7"><span>Dom</span></label></div>
 <p class="erro" id="erro-dias"></p></fieldset>
 <div class="campo horario"><label>Abre às <select id="abre" class="hora"></select></label><label>Fecha às <select id="fecha" class="hora"></select></label><p class="erro" id="erro-horas"></p></div>
-<div class="campo horario"><label class="sim"><input id="almoco" type="checkbox"> Fecha à hora de almoço</label><span id="almoco-horas"><label>das <select id="sai" class="hora"></select></label><label>às <select id="volta" class="hora"></select></label></span><p class="erro" id="erro-almoco"></p></div>
-<div class="campo horario" id="linha-sabado"><label class="sim"><input id="sabado" type="checkbox"> Ao sábado fecha a outra hora</label><span id="sabado-horas"><label>às <select id="sabado-fecha" class="hora"></select></label></span><p class="erro" id="erro-sabado"></p></div>
+<div class="campo horario"><label class="sim"><input id="almoco" type="checkbox"> Fecha à hora de almoço</label><span id="almoco-horas"><label>das <select id="sai" aria-label="Almoço, das" class="hora"></select></label><label>às <select id="volta" aria-label="Almoço, às" class="hora"></select></label></span><p class="erro" id="erro-almoco"></p></div>
+<div class="campo horario" id="linha-sabado"><label class="sim"><input id="sabado" type="checkbox"> Ao sábado fecha a outra hora</label><span id="sabado-horas"><label>às <select id="sabado-fecha" aria-label="Sábado, fecha às" class="hora"></select></label></span><p class="erro" id="erro-sabado"></p></div>
 <div class="campo horario"><label class="sim"><input id="feriados" type="checkbox"> Fecha nos feriados nacionais</label></div>
 </div>
 <fieldset class="campo" id="equipa"><legend>Quem atende</legend>
@@ -58,7 +59,7 @@
 <div id="pessoas"></div>
 <button class="ligacao" type="button" id="juntar-pessoa">Juntar uma pessoa</button>
 <p class="erro" id="erro-pessoas"></p></fieldset>
-<p class="seguir"><button class="botao" type="submit">Continuar</button><span>Pode mudar tudo mais tarde.</span></p>
+<p class="seguir"><button class="botao" type="submit">Continuar</button><span>O horário, a equipa e os preços mudam-se mais tarde.</span></p>
 </section>
 
 <section data-passo="2" hidden>
@@ -74,8 +75,8 @@
 </section>
 
 <section data-passo="3" hidden>
-<h1 tabindex="-1">Experimente. A&nbsp;marcação entra aqui.</h1>
-<p class="sobre">As outras marcações são inventadas, para a agenda não estar vazia.</p>
+<h1 tabindex="-1" id="titulo-experimentar">Experimente. A&nbsp;marcação entra aqui.</h1>
+<p class="sobre" id="sobre-agenda">As outras marcações são inventadas, para a agenda não estar vazia.</p>
 <p class="ficou" id="ficou" role="status"></p>
 <div class="folha" id="agenda" tabindex="0" role="group" aria-label="Agenda de exemplo"></div>
 <p class="seguir"><button class="botao" type="submit">Está como quero</button><button class="ligacao" type="button" data-ir="2">Corrigir os serviços</button></p>
@@ -85,14 +86,14 @@
 <h1 tabindex="-1">Que versão quer?</h1>
 <p class="sobre">Enviar o pedido não custa nada nem o obriga a comprar. Respondemos e combinamos o começo.</p>
 <fieldset class="campo versoes-escolha"><legend class="so-leitor">Versão</legend>
-<label><input type="radio" name="versao" value="inicial" id="versao-inicial"><span><strong>Inicial</strong><em><b data-preco="mes">a combinar</b> por mês</em>Usamos a configuração que acabou de fazer e ligamos o WhatsApp consigo.</span></label>
-<label><input type="radio" name="versao" value="plus" id="versao-plus"><span><strong>Plus</strong><em><b data-preco="plus">a combinar</b> uma vez, e depois <b data-preco="mes">a combinar</b> por mês</em>Fazemos a configuração toda por si: conta-nos como trabalha e entregamos pronto.</span></label>
+<label><input type="radio" name="versao" value="inicial" id="versao-inicial"><span><strong>Inicial</strong><em><b data-preco="mes">29 €</b> por mês</em>Usamos a configuração que acabou de fazer e ligamos o WhatsApp consigo.</span></label>
+<label><input type="radio" name="versao" value="plus" id="versao-plus"><span><strong>Plus</strong><em><b data-preco="plus">199 €</b> uma vez, e depois <b data-preco="mes">29 €</b> por mês</em>Fazemos a configuração toda por si: conte-nos como trabalha e entregamos pronto.</span></label>
 </fieldset>
 <p id="falta" hidden>Falta acabar a configuração. <button class="ligacao" type="button" data-ir="3">Continuar a preencher</button></p>
 <div id="enviar">
 <div id="ja" hidden>
 <h2>Abra já o seu painel</h2>
-<p>Fica a funcionar agora, com os seus dados, para experimentar com a equipa. É grátis. Quando quiser receber clientes, ligamos o WhatsApp consigo.</p>
+<p>Fica a funcionar agora, com os seus dados, para experimentar com a equipa. É grátis: só pede um telemóvel ou e-mail e uma palavra-passe. Quando quiser receber clientes, ligamos o WhatsApp consigo. O mais simples é um número que ainda não esteja no WhatsApp.</p>
 <p class="seguir"><a class="botao" id="por-painel">Abrir o meu painel</a></p>
 </div>
 <h2 id="titulo-pedido">O pedido que vai enviar</h2>

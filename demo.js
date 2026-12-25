@@ -21,7 +21,7 @@ const T = {
  "confirmed": "✅ Marcação confirmada: {salon}.\n\n👤 {name}\n📅 {day}\n🕐 Às {start}, termina às {end}\n{lines}\n💶 Total: {price}\n\n",
  "change_hint_tap": "Para mudar ou desmarcar, toque num dos botões aqui em baixo.\nPode fazê-lo até {hours} horas antes.",
  "moved": "A sua marcação mudou.\nA hora antiga já não está marcada: {day}, às {start}.\n\n",
- "move": "Vamos mudar esta marcação:\n{day}, às {start}\n{lines}\nEla só muda quando confirmar a nova hora.\n\n",
+ "move": "Vamos mudar esta marcação:\n{day}, às {start}\n{lines}\nSó muda quando confirmar a nova hora.\n\n",
  "unbook_tap": "Quer mesmo desmarcar esta marcação?\n\n📅 {day}\n🕐 Às {start}, termina às {end}\n{lines}",
  "unbooked_tap": "Pronto, a sua marcação foi desmarcada.\n📅 {day}\n🕐 Às {start}\n\n",
  "kept": "Não mudei nada. A sua marcação continua como estava.\n📅 {day}\n🕐 Às {start}, termina às {end}",
@@ -167,6 +167,11 @@ function nextDays(shop, service, today) { // os próximos dias com horas livres;
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
 
 // A conversa. changed() recebe {held}, {booked}, {request} ou nada, para a página mostrar a agenda ao lado.
+// O segundo toque de um duplo clique cai no que apareceu entretanto: escolhia o Plus, ou mudava o dia. O teclado traz detail 0 e não espera.
+let changedAt = -1000;
+const justChanged = () => { changedAt = performance.now(); };
+document.addEventListener('click', e => { if (e.detail && performance.now() - changedAt < 500) { e.preventDefault(); e.stopPropagation(); } }, true);
+
 function chat(box, shop, changed = () => {}) {
  let wish = null, booked = null, moving = false, tapped = false;
  box.replaceChildren();
@@ -180,7 +185,7 @@ function chat(box, shop, changed = () => {}) {
   const options = el('div', undefined, 'opcoes');
   for (const [title, act, detail] of list) {
    const b = el('button', title); b.type = 'button'; if (detail) b.append(el('span', detail));
-   b.onclick = () => { tapped = true; options.remove(); say(title, true); act(); };
+   b.onclick = () => { tapped = true; justChanged(); options.remove(); say(title, true); act(); };
    options.append(b);
   }
   box.append(options); settle(options.firstElementChild);

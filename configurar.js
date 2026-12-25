@@ -7,9 +7,9 @@ const watch = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 const clean = t => t.replace(/[\p{C}\p{Z}]+/gu, ' ').trim();
 const isTime = t => /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
 
-function cents(typed) { // «12,50 €» dá 1250; vazio dá null, e a equipa fala primeiro; o resto dá NaN
- const t = typed.replace(/[€\s]/g, '');
- return !t ? null : /^\d{1,5}([.,]\d{1,2})?$/.test(t) ? Math.round(parseFloat(t.replace(',', '.')) * 100) : NaN;
+function cents(typed) { // «12,50 €» e «12€50» dão 1250; vazio dá null, e a equipa fala primeiro; o resto dá NaN
+ const t = typed.trim().replace(/^€\s*|\s*(€|euros?)$/gi, '').replace(/\s*(€|euros?)\s*(e\s*)?(?=\d\d$)/i, ',').replace(/\s(?=\d{3}(\D|$))/g, '');
+ return !t ? null : /^\d{1,9}([.,]\d{1,2})?$/.test(t) ? Math.round(parseFloat(t.replace(',', '.')) * 100) : NaN;
 }
 
 // O que falta ou está errado, por passo e por campo. As mesmas regras que negocio.read.
@@ -18,7 +18,7 @@ function problems(shop) {
  if (!Object.hasOwn(RAMOS, shop.trade) || shop.requests !== !!RAMOS[shop.trade].requests) say(1, 'ramo', tr('Escolha o ramo mais parecido com o seu.', 'Choose the trade closest to yours.'));
  if (!shop.name || shop.name.length > 40) say(1, 'nome', tr('Escreva o nome do negócio, até 40 letras.', 'Type the business name, up to 40 letters.'));
  if (!shop.days) say(1, 'dias', tr('Escolha pelo menos um dia.', 'Choose at least one day.'));
- if (!isTime(shop.opens) || !isTime(shop.closes) || shop.opens >= shop.closes) say(1, 'horas', tr('A hora de fechar tem de ser depois da hora de abrir. Se fecha depois da meia-noite, escreva 23:59.', 'The closing time must be after the opening time. If you close after midnight, choose 23:59.'));
+ if (!isTime(shop.opens) || !isTime(shop.closes) || shop.opens >= shop.closes) say(1, 'horas', tr('A hora de fechar tem de ser depois da hora de abrir. Se fecha depois da meia-noite, escolha 23:59.', 'The closing time must be after the opening time. If you close after midnight, choose 23:59.'));
  else {
   if (shop.lunch && !(shop.lunch.every(isTime) && shop.opens < shop.lunch[0] && shop.lunch[0] < shop.lunch[1] && shop.lunch[1] < shop.closes)) say(1, 'almoco', tr('O almoço tem de ficar entre a hora de abrir e a hora de fechar.', 'Lunch must be between the opening and the closing time.'));
   if (shop.saturday && !(isTime(shop.saturday) && shop.opens < shop.saturday)) say(1, 'sabado', tr('Ao sábado, a hora de fechar tem de ser depois da hora de abrir.', 'On Saturdays, the closing time must be after the opening time.'));
@@ -30,7 +30,8 @@ function problems(shop) {
  else if (shop.services.some(s => !s.name || s.name.length > 24)) say(2, 'servicos', tr('Cada serviço precisa de um nome, até 24 letras.', 'Each service needs a name, up to 24 letters.'), shop.services.findIndex(s => !s.name || s.name.length > 24));
  else if (twin(shop.services.map(s => s.name)) > 0) say(2, 'servicos', tr('Há dois serviços com o mesmo nome.', 'Two services have the same name.'), twin(shop.services.map(s => s.name)));
  shop.services.forEach((s, i) => {
-  if (s.cents !== null && !(s.cents >= 0 && s.cents <= 1e6)) say(2, 'servicos', tr(`Escreva o preço de «${s.name}» só com números, por exemplo 12,50.`, `Type the price of “${s.name}” in numbers only, for example 12.50.`), i, 2);
+  if (s.cents > 1e6) say(2, 'servicos', tr(`O preço de «${s.name}» só pode ir até 10 000 €.`, `The price of “${s.name}” can be €10,000 at most.`), i, 2);
+  else if (s.cents !== null && !(s.cents >= 0)) say(2, 'servicos', tr(`Escreva o preço de «${s.name}» só com números, por exemplo 12,50.`, `Type the price of “${s.name}” in numbers only, for example 12.50.`), i, 2);
   if (!(s.minutes >= 0 && s.minutes <= 600) || !(s.who >= -1 && s.who < shop.team.length)) say(2, 'servicos', tr(`Escolha a duração de «${s.name}».`, `Choose how long “${s.name}” takes.`), i, 1);
   else if (!shop.requests && s.cents !== null && s.minutes > longest) say(2, 'servicos', tr(`«${s.name}» demora mais do que o tempo que tem aberto de seguida.`, `“${s.name}” takes longer than you are open without a break.`), i, 1);
  });
@@ -66,7 +67,7 @@ function order(shop, version, seconds, page) {
  const $ = id => document.getElementById(id), form = $('ficha');
  if (!form) return;
  let shop = {...fromTrade('outro'), trade: '', name: '', team: ['']}, step = 1, reached = 1, version = 'inicial', seconds = 0, clockState = 'parado', kept = {hours: false, services: false, who: false};
- const linked = location.hash.startsWith('#n=');
+ const linked = location.hash.startsWith('#n='), onSite = !('codigo' in document.body.dataset); // o painel usa esta página para as definições, e aí o endereço é dele
  const page = location.protocol === 'file:' ? 'https://recaptio.app/' + tr('configurar.html', 'setup.html') : location.origin + location.pathname;
  // Enquanto se escreve, a demonstração usa o que já está certo e um nome de empréstimo para o resto.
  const shown = () => ({...shop, name: shop.name || tr('O seu negócio', 'Your business'), team: shop.team.map((p, i) => p || tr('Pessoa ', 'Person ') + (i + 1)), services: shop.services.filter(s => s.name).map(s => ({...s, cents: Number.isNaN(s.cents) ? null : s.cents}))});
@@ -77,10 +78,13 @@ function order(shop, version, seconds, page) {
   for (const [v, text] of options) s.append(new Option(text, v, false, v === value));
   return s;
  }
+ let removed = -600;
+ const home = field => $(field).after($('erro-' + field)); // o aviso volta para baixo da lista antes de as linhas mudarem
  function removable(row, what, remove) {
-  const b = el('button', tr('Tirar', 'Remove'), 'tirar'); b.type = 'button'; b.setAttribute('aria-label', tr('Tirar ', 'Remove ') + what); b.onclick = remove; row.append(b);
+  const b = el('button', tr('Tirar', 'Remove'), 'tirar'); b.type = 'button'; b.setAttribute('aria-label', tr('Tirar ', 'Remove ') + what); b.onclick = e => { if (e.timeStamp - removed < 600) return; removed = e.timeStamp; showProblems([]); remove(); }; row.append(b); // o segundo toque de um duplo clique cai na linha que subiu
  }
  function paintPeople() {
+  home('pessoas');
   $('pessoas').replaceChildren(...shop.team.map((name, i) => {
    const row = el('div', undefined, 'pessoa');
    row.append(input(name, tr('Nome da pessoa ', 'Name of person ') + (i + 1), {maxLength: 30, placeholder: i ? tr('Nome', 'Name') : tr('O seu nome', 'Your name')}));
@@ -90,6 +94,7 @@ function order(shop, version, seconds, page) {
   $('juntar-pessoa').hidden = shop.team.length > 7;
  }
  function paintServices() {
+  home('servicos');
   const team = !shop.requests && shop.team.length > 1, people = team && kept.who;
   $('linha-quem').hidden = !team; $('quem').checked = kept.who;
   $('servicos').className = 'servicos' + (shop.requests ? ' pedidos' : people ? ' com-equipa' : '');
@@ -100,7 +105,7 @@ function order(shop, version, seconds, page) {
    if (shop.requests) row.append(choice([[30, tr('Pergunta o dia e o nome', 'Asks for the day and name')], [0, tr('Passa logo à equipa', 'Goes straight to the team')]], s.minutes, tr('O que o Recaptio faz com ', 'What Recaptio does with ') + of));
    else {
     row.append(choice([...new Set([...LENGTHS, s.minutes || 30])].sort((a, b) => a - b).map(m => [m, howLong(m)]), s.minutes || 30, tr('Duração de ', 'Length of ') + of));
-    const cost = el('label', undefined, 'preco'); cost.append(input(s.cents === null || Number.isNaN(s.cents) ? '' : (s.cents / 100).toFixed(s.cents % 100 ? 2 : 0).replace('.', tr(',', '.')), tr('Preço de ', 'Price of ') + of + tr(', em euros', ', in euros'), {inputMode: 'decimal', maxLength: 9}), el('span', '€')); row.append(cost);
+    const cost = el('label', undefined, 'preco'); cost.append(input(Number.isNaN(s.cents) ? s.typed || '' : s.cents === null ? '' : (s.cents / 100).toFixed(s.cents % 100 ? 2 : 0).replace('.', tr(',', '.')), tr('Preço de ', 'Price of ') + of + tr(', em euros', ', in euros'), {inputMode: 'decimal', maxLength: 12}), el('span', '€')); row.append(cost);
     if (people) row.append(choice([[-1, tr('Toda a equipa', 'The whole team')], ...shop.team.map((p, n) => [n, tr('Só ', 'Only ') + (p || tr('a pessoa ', 'person ') + (n + 1))])], s.who, tr('Quem faz ', 'Who does ') + of));
    }
    if (shop.services.length > 1) removable(row, of, () => { shop.services.splice(i, 1); kept.services = true; paintServices(); changed(); $('servicos').querySelector('input').focus(); });
@@ -119,9 +124,10 @@ function order(shop, version, seconds, page) {
   for (const day of $('dias').querySelectorAll('input')) day.checked = shop.days.includes(day.value);
   setTime('abre', shop.opens); setTime('fecha', shop.closes); $('almoco').checked = !!shop.lunch; $('sabado').checked = !!shop.saturday; $('feriados').checked = shop.holidays;
   const [leaves, returns] = shop.lunch || ['13:00', '14:00']; setTime('sai', leaves); setTime('volta', returns); setTime('sabado-fecha', shop.saturday || '13:00');
-  $('equipa').hidden = shop.requests;
+  $('equipa').hidden = $('sobre-agenda').hidden = shop.requests;
+  $('titulo-experimentar').textContent = shop.requests ? tr('Experimente. O\u00a0pedido aparece aqui.', 'Try it. The\u00a0request shows up here.') : tr('Experimente. A\u00a0marcação entra aqui.', 'Try it. Your\u00a0booking lands here.');
   $('titulo-servicos').textContent = shop.requests ? tr('O que lhe pedem os clientes?', 'What do customers ask you for?') : tr('O que faz e quanto custa?', 'What do you do and what does it cost?');
-  $('sobre-servicos').textContent = (trade && shop.trade !== 'outro' && !kept.services ? tr('Já escrevemos o mais comum neste ramo. Corrija o que for diferente no seu. ', 'We have already written what is most common in this trade. Correct what is different in yours. ') : '') + (shop.requests ? tr('O Recaptio recebe o pedido e a equipa responde. Não marca nem promete nada sozinho.', 'Recaptio takes the request and the team replies. It books and promises nothing by itself.') : tr('Se deixar um preço vazio, a equipa fala com o cliente antes de marcar.', 'If you leave a price empty, the team talks to the customer before booking.')) + tr(' Se também tiver clientes que escrevem em inglês, eles veem estes nomes tal como os escrever.', ' Customers see these names just as you type them, whichever language they use.');
+  $('sobre-servicos').textContent = (trade && shop.trade !== 'outro' && !kept.services ? tr('Já escrevemos o mais comum neste ramo. Corrija o que for diferente no seu. ', 'We have already written what is most common in this trade. Correct what is different in yours. ') : '') + (shop.requests ? tr('O Recaptio recebe o pedido e a equipa responde. Não marca nem promete nada sozinho.', 'Recaptio takes the request and the team replies. It never books or promises anything by itself.') : tr('Se deixar um preço vazio, a equipa fala com o cliente antes de marcar.', 'If you leave a price empty, the team talks to the customer before booking.')) + tr(' Se também tiver clientes que escrevem em inglês, eles veem estes nomes tal como os escrever.', ' Customers see these names just as you type them, whichever language they use.');
   paintPeople(); paintServices(); toggles();
  }
  function toggles() { $('almoco-horas').hidden = !$('almoco').checked; $('linha-sabado').hidden = !shop.days.includes('6'); $('sabado-horas').hidden = !$('sabado').checked; }
@@ -132,7 +138,7 @@ function order(shop, version, seconds, page) {
   if (!shop.requests) shop.team = [...$('pessoas').querySelectorAll('input')].map(i => clean(i.value));
   shop.services = [...$('servicos').children].map((row, i) => {
    const [name, price] = row.querySelectorAll('input'), [length, who] = row.querySelectorAll('select');
-   return {name: clean(name.value), minutes: +length.value, cents: price ? cents(price.value) : null, who: who ? +who.value : -1};
+   return {name: clean(name.value), minutes: +length.value, cents: price ? cents(price.value) : null, typed: price?.value, who: who ? +who.value : -1};
   });
  }
 
@@ -143,7 +149,7 @@ function order(shop, version, seconds, page) {
   if (!$('agenda').hidden) sheet($('agenda'), view, date, state);
  }
  function changed() { chat($('conversa'), shown(), agenda); agenda({}); save(); paintOrder(); }
- function save() { try { sessionStorage.setItem('recaptio', JSON.stringify({code: encode(shop), step, reached, version, seconds, clockState, kept})); } catch { /* sem memória do navegador, a página funciona na mesma */ } }
+ function save() { try { sessionStorage.setItem('recaptio', JSON.stringify({code: encode(shop), step, reached, version, seconds, clockState, kept, typed: shop.services.map(s => Number.isNaN(s.cents) ? s.typed : '')})); } catch { /* sem memória do navegador, a página funciona na mesma */ } }
 
  function tick() { if (clockState === 'a contar' && step < 3 && !document.hidden) { seconds++; paintClock(); save(); } }
  function paintClock() {
@@ -154,7 +160,8 @@ function order(shop, version, seconds, page) {
 
  function paintOrder() {
   const text = order(shop, version, clockState === 'feito' ? seconds : 0, page), missing = version === 'inicial' && problems(shop).length > 0, {number, mail, painel, pagar = {}} = typeof CONTACTOS === 'undefined' ? {} : CONTACTOS;
-  $('pedido').replaceChildren(...text.split('\n').map(line => el('span', line || '\u00a0'))); $('pedido').dataset.texto = text; $('falta').hidden = !missing; $('enviar').hidden = missing;
+  if (text !== $('pedido').dataset.texto) $('estado').textContent = ''; // «Texto copiado» falava do texto de antes
+  $('pedido').replaceChildren(...text.split('\n').map(line => el('span', line || '\u00a0', line.includes('#n=') ? 'link' : undefined))); $('pedido').dataset.texto = text; $('falta').hidden = !missing; $('enviar').hidden = missing;
   $('por-whatsapp').hidden = !number; $('por-email').hidden = !mail;
   $('ja').hidden = !painel || version === 'plus'; $('por-painel').href = painel + tr('/entrar#n=', '/entrar?en#n=') + encode(shop);
   $('titulo-pedido').textContent = $('ja').hidden ? tr('O pedido que vai enviar', 'The order you will send') : tr('Ou envie-nos só o pedido', 'Or just send us the order'); $('por-whatsapp').classList.toggle('claro', !$('ja').hidden);
@@ -163,23 +170,25 @@ function order(shop, version, seconds, page) {
   $('por-email').href = `mailto:${mail}?subject=${encodeURIComponent('Recaptio' + (shop.name ? tr(' para ', ' for ') + shop.name : ''))}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
  }
  function showProblems(list) {
+  home('pessoas'); home('servicos');
   for (const p of form.querySelectorAll('.campo .erro')) p.textContent = '';
   for (const i of form.querySelectorAll('[aria-invalid]')) { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }
   for (const {field, text} of list) { const p = $('erro-' + field); if (!p.textContent) p.textContent = text; }
   if (!list.length) return;
   const {field, row, control} = list[0], wrong = (row === undefined ? $('erro-' + field).closest('.campo') : $(field).children[row]).querySelectorAll('input, select')[control];
-  wrong.setAttribute('aria-invalid', true); wrong.setAttribute('aria-describedby', 'erro-' + field); wrong.focus();
+  wrong.setAttribute('aria-invalid', true); wrong.setAttribute('aria-describedby', 'erro-' + field); if (row !== undefined) $(field).children[row].append($('erro-' + field)); wrong.focus(); // junto da linha errada, para se ver num telemóvel
  }
  function go(to, focus = true) {
   const wrong = to === 4 && version === 'plus' ? [] : problems(shop).filter(p => p.step < to);
+  if (step !== (wrong.length ? wrong[0].step : to)) justChanged();
   step = wrong.length ? wrong[0].step : to; reached = Math.max(reached, step);
   if (step > 2 && clockState === 'a contar' && !problems(shop).length) clockState = 'feito';
-  document.body.dataset.passo = step;
+  document.body.dataset.passo = step; $('conversa').setAttribute('aria-live', step === 3 ? 'polite' : 'off'); // antes, um leitor de ecrã lia-a a cada letra escrita
   for (const s of form.querySelectorAll('section')) s.hidden = +s.dataset.passo !== step;
   for (const b of $('passos').querySelectorAll('button')) {
    const n = +b.dataset.ir;
    if (n === step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
-   b.querySelector('small').textContent = n === step ? tr('está aqui', 'you are here') : n < 3 && n < reached && !problems(shop).some(p => p.step === n) ? tr('feito', 'done') : tr(['', 'por fazer', 'por fazer', 'uma conversa e a sua agenda', 'sem pagar já'], ['', 'to do', 'to do', 'a conversation and your calendar', 'nothing to pay yet'])[n];
+   b.querySelector('small').textContent = n === step ? tr('está aqui', 'you are here') : n < 3 && n < reached && !problems(shop).some(p => p.step === n) ? tr('feito', 'done') : tr(['', 'por fazer', 'por fazer', shop.requests ? 'uma conversa' : 'uma conversa e a sua agenda', 'sem pagar já'], ['', 'to do', 'to do', shop.requests ? 'a conversation' : 'a conversation and your calendar', 'nothing to pay yet'])[n];
   }
   if ((step === 3) !== (form.previousElementSibling === $('prova'))) form[step === 3 ? 'before' : 'after']($('prova')); // ao experimentar, a conversa vem primeiro
   showProblems(wrong.filter(p => p.step === step)); paintClock(); paintOrder(); save();
@@ -220,18 +229,22 @@ function order(shop, version, seconds, page) {
  addEventListener('hashchange', () => { if (location.hash.startsWith('#n=')) location.reload(); });
 
  let first = 1;
- if (linked) {
-  const opened = decode(location.hash.slice(3));
-  if (opened && !problems(opened).length) { shop = opened; kept = {hours: true, services: true, who: opened.services.some(s => s.who >= 0)}; clockState = 'feito'; first = 3; document.body.classList.add('de-um-link'); }
-  else $('aviso').textContent = tr('Este link está incompleto ou foi alterado. Pode começar de novo aqui.', 'This link is incomplete or was changed. You can start again here.');
+ const opened = linked && decode(location.hash.slice(3)), plus = location.hash === '#plus';
+ if (linked && !(opened && !problems(opened).length)) $('aviso').textContent = tr('Este link está incompleto ou foi alterado. Pode começar de novo aqui.', 'This link is incomplete or was changed. You can start again here.');
+ if (opened && !problems(opened).length) {
+  shop = opened; kept = {hours: true, services: true, who: opened.services.some(s => s.who >= 0)}; clockState = 'feito'; first = 3;
  } else try {
   const saved = JSON.parse(sessionStorage.getItem('recaptio')), draft = saved && decode(saved.code);
-  if (draft) { shop = draft; ({reached, version, seconds, clockState, kept} = saved); first = saved.step; }
+  if (draft) { shop = draft; ({reached, version, seconds, clockState, kept} = saved); first = saved.step; shop.services.forEach((s, i) => { if (saved.typed?.[i]) Object.assign(s, {cents: NaN, typed: saved.typed[i]}); }); }
   if (draft && !kept.services && Object.hasOwn(RAMOS, shop.trade)) { const usual = fromTrade(shop.trade); shop.services = usual.services; if (shop.requests) shop.team = usual.team; } // quem mudou de língua a meio vê os serviços na nova
  } catch { /* rascunho ilegível: começa de novo */ }
- if (location.hash === '#plus') { version = 'plus'; first = 4; }
+ if (plus) { version = 'plus'; first = 4; }
+ document.body.classList.toggle('de-um-link', clockState === 'feito' && !seconds);
+ if (onSite && (linked || plus)) history.replaceState(null, '', location.pathname + location.search); // recarregar volta ao que se corrigiu, e não ao link
+ if (onSite) addEventListener('pageshow', e => { if (e.persisted) location.reload(); }); // o «voltar» do navegador mostrava a página como estava antes da outra língua
  $('versao-' + version).checked = true;
  for (const [id, r] of Object.entries(RAMOS)) $('ramo').append(new Option(r.label, id));
+ if (!shop.name) shop.name = clean($('nome').value); // escrito enquanto a página ainda carregava
  paintForm(); chat($('conversa'), shown(), agenda); agenda({}); go(first, false);
  setInterval(tick, 1000);
 })();

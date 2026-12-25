@@ -1,3 +1,4 @@
+// O número, o e-mail, o nome, o NIF, a morada e os preços estão também escritos nas páginas, para quem as lê sem correr este ficheiro. test_site.py diz onde falta mudar.
 // Escreva o seu número e o seu e-mail entre as aspas e guarde. Ficam públicos quando o site for publicado.
 // Exemplo: whatsapp: "+351 900 000 000"
 const CONTACTO = {
@@ -28,11 +29,11 @@ const PAGAMENTO = {
 
 // As formas de pagamento que o site anuncia, só depois de haver links. Apague as que a Stripe ainda não lhe tiver ligado.
 const FORMAS = {
- sozinhas: "cartão, Apple Pay ou PayPal", // cobram-se sozinhas todos os meses
- pedidas: "MB WAY ou transferência bancária", // o cliente paga cada conta quando a recebe
+ sozinhas: "cartão ou Apple Pay", // cobram-se sozinhas todos os meses
+ pedidas: "", // o cliente paga cada conta quando a recebe
  // As mesmas, para as páginas em inglês.
- sozinhasEn: "card, Apple Pay or PayPal",
- pedidasEn: "MB WAY or bank transfer"
+ sozinhasEn: "card or Apple Pay",
+ pedidasEn: ""
 };
 
 // Daqui para baixo não é preciso mudar nada.
@@ -40,7 +41,7 @@ const CONTACTOS = (() => {
  const en = document.documentElement.lang === 'en', agreed = en ? 'to be agreed' : 'a combinar';
  const digits = CONTACTO.whatsapp.replace(/\D/g, '').replace(/^00/, ''), number = digits.length === 9 ? '351' + digits : digits; // um número português sem indicativo
  const good = {painel: /^https:\/\/[\w.-]+$/.test(PAINEL) ? PAINEL : '', pagar: Object.fromEntries(Object.entries(PAGAMENTO).filter(([, link]) => /^https:\/\/buy\.stripe\.com\/\w+$/.test(link))), number: /^\d{10,15}$/.test(number) ? number : '', mail: /^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(CONTACTO.email.trim()) ? CONTACTO.email.trim() : ''};
- const show = (id, text, link) => { const a = document.createElement('a'); a.href = link; a.textContent = text; document.getElementById(id)?.replaceChildren(a); };
+ const show = (id, text, link) => { const a = document.createElement('a'); a.href = link; a.textContent = text; document.querySelector('span#' + id)?.replaceChildren(a); }; // na página legal, #whatsapp é um título
  if (good.number) show('whatsapp', 'WhatsApp: ' + CONTACTO.whatsapp.trim(), 'https://wa.me/' + good.number);
  if (good.mail) show('email', (en ? 'Email: ' : 'E-mail: ') + good.mail, 'mailto:' + good.mail);
  const who = document.getElementById('responsavel'), rest = document.getElementById('identificacao'), name = (CONTACTO.responsavel || '').trim();
