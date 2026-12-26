@@ -3,7 +3,7 @@
 // Exemplo: whatsapp: "+351 900 000 000"
 const CONTACTO = {
  whatsapp: "+351915864119",
- email: "recaptiocontact@proton.me",
+ email: "mike@recaptio.app",
  // O seu nome, para a página de privacidade: aparece como responsável pelo site.
  responsavel: "Mike Marques",
  // A lei pede o NIF e a morada a quem vende pela internet. Aparecem só na página de privacidade. Vazios, não aparecem.
