@@ -42,12 +42,12 @@
 
 <section data-passo="1">
 <h1 tabindex="-1">What business do you have?</h1>
-<p class="sobre">Choose your trade and we fill in the rest with what is most usual. Correct only what is different. The clock just measures the time: there's no hurry.</p>
+<p class="sobre">Recaptio replies to customers on your business's WhatsApp. Trying it is free and needs no account. Choose your trade and we fill in the rest with an example: correct what is different. The clock just measures the time: there's no hurry.</p>
 <div class="campo"><label for="ramo">Trade</label><select id="ramo"><option value="">Choose here</option></select><p class="erro" id="erro-ramo"></p></div>
 <div class="campo"><label for="nome">Business name, as your customers know it</label><input id="nome" type="text" maxlength="40" autocomplete="organization"><p class="erro" id="erro-nome"></p></div>
 <div id="horario">
 <fieldset class="campo"><legend>Days you are open</legend>
-<div class="semanas" id="dias"><label><input type="checkbox" value="1"><span>Mon</span></label><label><input type="checkbox" value="2"><span>Tue</span></label><label><input type="checkbox" value="3"><span>Wed</span></label><label><input type="checkbox" value="4"><span>Thu</span></label><label><input type="checkbox" value="5"><span>Fri</span></label><label><input type="checkbox" value="6"><span>Sat</span></label><label><input type="checkbox" value="7"><span>Sun</span></label></div>
+<div class="semanas" id="dias"><label><input type="checkbox" value="1" aria-label="Monday"><span>Mon</span></label><label><input type="checkbox" value="2" aria-label="Tuesday"><span>Tue</span></label><label><input type="checkbox" value="3" aria-label="Wednesday"><span>Wed</span></label><label><input type="checkbox" value="4" aria-label="Thursday"><span>Thu</span></label><label><input type="checkbox" value="5" aria-label="Friday"><span>Fri</span></label><label><input type="checkbox" value="6" aria-label="Saturday"><span>Sat</span></label><label><input type="checkbox" value="7" aria-label="Sunday"><span>Sun</span></label></div>
 <p class="erro" id="erro-dias"></p></fieldset>
 <div class="campo horario"><label>Opens at <select id="abre" class="hora"></select></label><label>Closes at <select id="fecha" class="hora"></select></label><p class="erro" id="erro-horas"></p></div>
 <div class="campo horario"><label class="sim"><input id="almoco" type="checkbox"> Closes for lunch</label><span id="almoco-horas"><label>from <select id="sai" aria-label="Lunch, from" class="hora"></select></label><label>to <select id="volta" aria-label="Lunch, to" class="hora"></select></label></span><p class="erro" id="erro-almoco"></p></div>
@@ -60,6 +60,7 @@
 <button class="ligacao" type="button" id="juntar-pessoa">Add a person</button>
 <p class="erro" id="erro-pessoas"></p></fieldset>
 <p class="seguir"><button class="botao" type="submit">Continue</button><span>You can change the hours, the team and the prices later.</span></p>
+<p class="plus-telemovel"><strong>Would you rather we did it?</strong> <button class="ligacao" type="button" data-plus>Ask for the Plus setup</button></p>
 </section>
 
 <section data-passo="2" hidden>
@@ -72,6 +73,7 @@
 <label class="sim" id="linha-quem"><input id="quem" type="checkbox"> Some services are done by one person only</label>
 <p class="erro" id="erro-servicos"></p></fieldset>
 <p class="seguir"><button class="botao" type="submit">Try it</button><button class="ligacao" type="button" data-ir="1">Back to step 1</button></p>
+<p class="plus-telemovel"><strong>Would you rather we did it?</strong> <button class="ligacao" type="button" data-plus>Ask for the Plus setup</button></p>
 </section>
 
 <section data-passo="3" hidden>
@@ -87,7 +89,7 @@
 <p class="sobre">Sending the order costs nothing and doesn't oblige you to buy. We reply and agree when to start.</p>
 <fieldset class="campo versoes-escolha"><legend class="so-leitor">Version</legend>
 <label><input type="radio" name="versao" value="inicial" id="versao-inicial"><span><strong>Starter</strong><em><b data-preco="mes">€29</b> a month</em>We use the setup you've just made and connect WhatsApp with you.</span></label>
-<label><input type="radio" name="versao" value="plus" id="versao-plus"><span><strong>Plus</strong><em><b data-preco="plus">€199</b> once, and then <b data-preco="mes">€29</b> a month</em>We do the whole setup for you: tell us how you work and we hand it over ready.</span></label>
+<label><input type="radio" name="versao" value="plus" id="versao-plus"><span><strong>Plus</strong><em><b data-preco="plus">€199</b> once, and then <b data-preco="mes">€29</b> a month</em><span id="diz-plus">We do the setup for you, with your prices and rules. We add the bookings you already have to the calendar, teach your team and fix what needs fixing with you in the first month.</span></span></label>
 </fieldset>
 <p id="falta" hidden>The setup isn't finished yet. <button class="ligacao" type="button" data-ir="3">Carry on filling it in</button></p>
 <div id="enviar">
@@ -96,12 +98,22 @@
 <p>It works right away, with your details, to try with your team. It's free: it only asks for a phone or email and a password. When you're ready for real customers, we connect WhatsApp with you. A number that isn't on WhatsApp yet is simplest.</p>
 <p class="seguir"><a class="botao" id="por-painel">Open my panel</a></p>
 </div>
+<div id="depois-plus" hidden>
+<h2>What happens next</h2>
+<ol>
+<li>You send us the order and, in the same conversation, your price list. A photo is fine.</li>
+<li>We reply in writing with what we will do and how long it takes. You only pay once you agree.</li>
+<li>We do the setup. You try it in your panel and tell us what to correct.</li>
+<li>We both sign the agreement on your customers' data. Only then do you send us any bookings you already have.</li>
+<li>We connect WhatsApp with you and teach your team.</li>
+</ol>
+</div>
 <h2 id="titulo-pedido">The order you will send</h2>
 <p class="pedido" id="pedido"></p>
 <p class="seguir"><a class="botao" id="por-whatsapp" target="_blank" rel="noopener">Send by WhatsApp</a><a class="botao claro" id="por-email">Send by email</a><button class="ligacao" type="button" id="copiar">Copy the text</button></p>
 <p id="estado" role="status"></p>
-<p id="pagar" hidden>Made up your mind? <a id="pagar-ja" target="_blank" rel="noopener">Pay now, on Stripe's page</a>. <span data-formas></span></p>
-<p class="nota">We only get this text when you send it. Read the <a href="legal-en.html#privacidade">privacy page</a> and the <a href="legal-en.html#termos">terms</a>.</p>
+<p id="pagar" hidden><a id="pagar-ja" target="_blank" rel="noopener"></a> <span data-formas></span></p>
+<p class="nota">We only get this text when you send it. If the button opens nothing, copy the text and send it on WhatsApp to +351915864119 or by email to mike@recaptio.app. Read the <a href="legal-en.html#privacidade">privacy page</a> and the <a href="legal-en.html#termos">terms</a>.</p>
 </div>
 </section>
 </form>

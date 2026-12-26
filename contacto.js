@@ -53,3 +53,9 @@ const CONTACTOS = (() => {
   : `Por ${FORMAS.sozinhas || 'cartão'}, a mensalidade cobra-se sozinha.` + (FORMAS.pedidas ? ` Se preferir ${FORMAS.pedidas}, diga-nos no pedido: recebe a conta todos os meses.` : '');
  return good;
 })();
+
+// Se um ficheiro não chegar, a página ficava muda: diz-se o que fazer.
+addEventListener('load', () => {
+ const empty = document.querySelector('#ramo option:only-child') ? document.getElementById('aviso') : document.querySelector('details[open] .conversa:empty');
+ if (empty) empty.textContent = document.documentElement.lang === 'en' ? 'This page did not finish loading. Reload it, or write to us on WhatsApp: ' + CONTACTO.whatsapp + '.' : 'Esta página não acabou de carregar. Recarregue-a, ou escreva-nos por WhatsApp: ' + CONTACTO.whatsapp + '.';
+});

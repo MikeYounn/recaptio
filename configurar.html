@@ -42,12 +42,12 @@
 
 <section data-passo="1">
 <h1 tabindex="-1">Que negócio tem?</h1>
-<p class="sobre">Escolha o ramo e preenchemos o resto com o mais habitual. Corrija só o que for diferente. O relógio só mede o tempo: não há pressa.</p>
+<p class="sobre">O Recaptio responde aos clientes no WhatsApp do seu negócio. Experimentar é grátis e não pede registo. Escolha o ramo e preenchemos o resto com um exemplo: corrija o que for diferente. O relógio só mede o tempo: não há pressa.</p>
 <div class="campo"><label for="ramo">Ramo</label><select id="ramo"><option value="">Escolha aqui</option></select><p class="erro" id="erro-ramo"></p></div>
 <div class="campo"><label for="nome">Nome do negócio, como os clientes o conhecem</label><input id="nome" type="text" maxlength="40" autocomplete="organization"><p class="erro" id="erro-nome"></p></div>
 <div id="horario">
 <fieldset class="campo"><legend>Dias em que atende</legend>
-<div class="semanas" id="dias"><label><input type="checkbox" value="1"><span>Seg</span></label><label><input type="checkbox" value="2"><span>Ter</span></label><label><input type="checkbox" value="3"><span>Qua</span></label><label><input type="checkbox" value="4"><span>Qui</span></label><label><input type="checkbox" value="5"><span>Sex</span></label><label><input type="checkbox" value="6"><span>Sáb</span></label><label><input type="checkbox" value="7"><span>Dom</span></label></div>
+<div class="semanas" id="dias"><label><input type="checkbox" value="1" aria-label="Segunda-feira"><span>Seg</span></label><label><input type="checkbox" value="2" aria-label="Terça-feira"><span>Ter</span></label><label><input type="checkbox" value="3" aria-label="Quarta-feira"><span>Qua</span></label><label><input type="checkbox" value="4" aria-label="Quinta-feira"><span>Qui</span></label><label><input type="checkbox" value="5" aria-label="Sexta-feira"><span>Sex</span></label><label><input type="checkbox" value="6" aria-label="Sábado"><span>Sáb</span></label><label><input type="checkbox" value="7" aria-label="Domingo"><span>Dom</span></label></div>
 <p class="erro" id="erro-dias"></p></fieldset>
 <div class="campo horario"><label>Abre às <select id="abre" class="hora"></select></label><label>Fecha às <select id="fecha" class="hora"></select></label><p class="erro" id="erro-horas"></p></div>
 <div class="campo horario"><label class="sim"><input id="almoco" type="checkbox"> Fecha à hora de almoço</label><span id="almoco-horas"><label>das <select id="sai" aria-label="Almoço, das" class="hora"></select></label><label>às <select id="volta" aria-label="Almoço, às" class="hora"></select></label></span><p class="erro" id="erro-almoco"></p></div>
@@ -60,6 +60,7 @@
 <button class="ligacao" type="button" id="juntar-pessoa">Juntar uma pessoa</button>
 <p class="erro" id="erro-pessoas"></p></fieldset>
 <p class="seguir"><button class="botao" type="submit">Continuar</button><span>O horário, a equipa e os preços mudam-se mais tarde.</span></p>
+<p class="plus-telemovel"><strong>Prefere que façamos nós?</strong> <button class="ligacao" type="button" data-plus>Pedir a configuração Plus</button></p>
 </section>
 
 <section data-passo="2" hidden>
@@ -72,6 +73,7 @@
 <label class="sim" id="linha-quem"><input id="quem" type="checkbox"> Há serviços que só uma pessoa faz</label>
 <p class="erro" id="erro-servicos"></p></fieldset>
 <p class="seguir"><button class="botao" type="submit">Experimentar</button><button class="ligacao" type="button" data-ir="1">Voltar ao passo 1</button></p>
+<p class="plus-telemovel"><strong>Prefere que façamos nós?</strong> <button class="ligacao" type="button" data-plus>Pedir a configuração Plus</button></p>
 </section>
 
 <section data-passo="3" hidden>
@@ -87,7 +89,7 @@
 <p class="sobre">Enviar o pedido não custa nada nem o obriga a comprar. Respondemos e combinamos o começo.</p>
 <fieldset class="campo versoes-escolha"><legend class="so-leitor">Versão</legend>
 <label><input type="radio" name="versao" value="inicial" id="versao-inicial"><span><strong>Inicial</strong><em><b data-preco="mes">29 €</b> por mês</em>Usamos a configuração que acabou de fazer e ligamos o WhatsApp consigo.</span></label>
-<label><input type="radio" name="versao" value="plus" id="versao-plus"><span><strong>Plus</strong><em><b data-preco="plus">199 €</b> uma vez, e depois <b data-preco="mes">29 €</b> por mês</em>Fazemos a configuração toda por si: conte-nos como trabalha e entregamos pronto.</span></label>
+<label><input type="radio" name="versao" value="plus" id="versao-plus"><span><strong>Plus</strong><em><b data-preco="plus">199 €</b> uma vez, e depois <b data-preco="mes">29 €</b> por mês</em><span id="diz-plus">Fazemos a configuração por si, com os seus preços e regras. Escrevemos na agenda as marcações que já tem, ensinamos a equipa e corrigimos consigo o que for preciso no primeiro mês.</span></span></label>
 </fieldset>
 <p id="falta" hidden>Falta acabar a configuração. <button class="ligacao" type="button" data-ir="3">Continuar a preencher</button></p>
 <div id="enviar">
@@ -96,12 +98,22 @@
 <p>Fica a funcionar agora, com os seus dados, para experimentar com a equipa. É grátis: só pede um telemóvel ou e-mail e uma palavra-passe. Quando quiser receber clientes, ligamos o WhatsApp consigo. O mais simples é um número que ainda não esteja no WhatsApp.</p>
 <p class="seguir"><a class="botao" id="por-painel">Abrir o meu painel</a></p>
 </div>
+<div id="depois-plus" hidden>
+<h2>O que acontece a seguir</h2>
+<ol>
+<li>Envia-nos o pedido e, na mesma conversa, a tabela de preços. Uma fotografia serve.</li>
+<li>Respondemos com o que vamos fazer e o prazo, por escrito. Só paga depois de concordar.</li>
+<li>Fazemos a configuração. Experimenta no seu painel e diz-nos o que corrigir.</li>
+<li>Assinamos o acordo sobre os dados dos clientes. Só então nos manda as marcações que já tiver.</li>
+<li>Ligamos o WhatsApp consigo e ensinamos a equipa.</li>
+</ol>
+</div>
 <h2 id="titulo-pedido">O pedido que vai enviar</h2>
 <p class="pedido" id="pedido"></p>
 <p class="seguir"><a class="botao" id="por-whatsapp" target="_blank" rel="noopener">Enviar por WhatsApp</a><a class="botao claro" id="por-email">Enviar por e-mail</a><button class="ligacao" type="button" id="copiar">Copiar o texto</button></p>
 <p id="estado" role="status"></p>
-<p id="pagar" hidden>Já se decidiu? <a id="pagar-ja" target="_blank" rel="noopener">Pagar agora, na página da Stripe</a>. <span data-formas></span></p>
-<p class="nota">Este texto só nos chega quando o enviar. Leia a <a href="legal.html#privacidade">privacidade</a> e os <a href="legal.html#termos">termos</a>.</p>
+<p id="pagar" hidden><a id="pagar-ja" target="_blank" rel="noopener"></a> <span data-formas></span></p>
+<p class="nota">Este texto só nos chega quando o enviar. Se o botão não abrir nada, copie o texto e mande-o por WhatsApp para +351915864119 ou por e-mail para mike@recaptio.app. Leia a <a href="legal.html#privacidade">privacidade</a> e os <a href="legal.html#termos">termos</a>.</p>
 </div>
 </section>
 </form>

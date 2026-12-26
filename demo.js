@@ -14,7 +14,7 @@ const T = {
  "service_staff_line": "📋 {service} com {staff}",
  "offers_tap": "Escolheu:\n{services}\n📅 {day}\n💶 Total: {price}\n\n🕐 Horas disponíveis.",
  "at": "Às {start}",
- "opt_other_day": "Outro dia",
+ "opt_more": "Horas mais tarde", "opt_other_day": "Outro dia",
  "held_tap": "Veja se está tudo certo:\n\n👤 {name}\n📅 {day}\n🕐 Às {start}, termina às {end}\n{lines}\n💶 Total: {price}\n\n{pending}\nToque em «Confirmar» para marcar.",
  "pending": "Ainda não ficou marcado.",
  "pending_move": "A sua marcação ainda não mudou.",
@@ -48,7 +48,7 @@ const T_EN = {
  "service_staff_line": "📋 {service} with {staff}",
  "offers_tap": "You chose:\n{services}\n📅 {day}\n💶 Total: {price}\n\n🕐 Available times.",
  "at": "At {start}",
- "opt_other_day": "Another day",
+ "opt_more": "Later times", "opt_other_day": "Another day",
  "held_tap": "Please check that everything is right:\n\n👤 {name}\n📅 {day}\n🕐 At {start}, ends at {end}\n{lines}\n💶 Total: {price}\n\n{pending}\nTap “Confirm” to book.",
  "pending": "It isn't booked yet.",
  "pending_move": "Your booking hasn't changed yet.",
@@ -213,9 +213,9 @@ function chat(box, shop, changed = () => {}) {
   form.append(name, send); box.append(form); settle(name);
   form.onsubmit = e => { e.preventDefault(); const text = name.value.trim(); if (!text) return; form.remove(); say(text, true); wish.name = text; shop.requests ? team(wish) : times(); };
  }
- function times() {
+ function times(after = 0) { const free = freeTimes(shop, wish.date, wish.service).filter(f => f.at >= after), more = free[6];
   say(fill('offers_tap', facts(wish)));
-  offer([...freeTimes(shop, wish.date, wish.service).slice(0, 6).map(f => [fill('at', {start: clock(f.at)}), () => { Object.assign(wish, f); check(); }]), [SAID.opt_other_day, () => askDay('')]]);
+  offer([...free.slice(0, 6).map(f => [fill('at', {start: clock(f.at)}), () => { Object.assign(wish, f); check(); }]), ...(more ? [[SAID.opt_more, () => times(more.at)]] : []), [SAID.opt_other_day, () => askDay('')]]);
  }
  function check() {
   say(fill('held_tap', facts(wish))); changed({held: wish, booked});
