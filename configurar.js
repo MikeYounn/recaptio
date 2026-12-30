@@ -113,7 +113,7 @@ function order(shop, version, seconds, page) {
    if (shop.services.length > 1) removable(row, of, () => { shop.services.splice(i, 1); kept.services = true; paintServices(); changed(); $('servicos').querySelector('input').focus(); });
    return row;
   }));
-  $('juntar-servico').hidden = shop.services.length > 8;
+  $('juntar-servico').hidden = shop.services.length > 8; if ($('convite')) $('convite').hidden = shop.requests; // demonstracoes.py só faz conversas que marcam hora; uma página antiga, guardada no navegador, não tem convite
  }
  // Uma lista em vez do campo de hora do navegador, que em alguns computadores mostra AM e PM.
  function setTime(id, value) {

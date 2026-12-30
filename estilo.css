@@ -90,7 +90,7 @@ h1:focus-visible,h2:focus-visible{outline:0}
 .ramos details{border-top:2px solid var(--tinta)}
 .ramos details[open]{background:var(--amarelo);margin-inline:calc(var(--m)*-1);padding-inline:var(--m)}
 .ramos summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 118px;gap:4px 28px;align-items:center;min-height:86px;padding:12px 0;cursor:pointer;list-style:none;font-size:21px;line-height:1.35}
-.ramos summary::-webkit-details-marker{display:none}
+summary::-webkit-details-marker{display:none}
 .ramos strong{font-size:clamp(33px,3.6vw,50px);letter-spacing:-.024em;line-height:1.02}
 .ramos em{font-style:normal;font-size:18px;font-weight:700;text-align:right;text-decoration:underline 2px;text-underline-offset:5px}
 .ramos em::after{content:"Experimentar"}
@@ -103,7 +103,11 @@ h1:focus-visible,h2:focus-visible{outline:0}
 .ficou{align-self:end;max-width:380px;padding-top:14px;border-top:2px solid var(--tinta);line-height:1.45}
 .ficou b{display:block;font-size:25px;letter-spacing:-.01em;line-height:1.25;margin:3px 0}
 .fim{border-top:2px solid var(--tinta);padding-top:14px;font-size:21px}
-.fim a{display:inline-block;padding-block:9px}
+.fim a,.convite a{display:inline-block;padding-block:9px}
+.convite{max-width:640px;margin-top:14px;font-size:18px;line-height:1.45}
+p.convite strong{font-size:inherit;letter-spacing:0;line-height:inherit}
+.convite span{display:block}
+.convite a{margin-right:22px;font-weight:600}
 .porta .seguir+p{margin-top:18px;font-size:18px}
 
 /* A conversa vista pelo negócio: o cliente à esquerda, o Recaptio à direita */
@@ -287,6 +291,10 @@ figcaption{margin-top:12px;font-size:16px;color:var(--suave)}
 .legal p+p,.legal ul+p{margin-top:12px}
 .legal ul{padding-left:1.2em;list-style:disc}
 .legal li+li{margin-top:8px}
+/* Quem vende: a linha que se abre */
+#titular{margin-top:16px}
+#titular summary{cursor:pointer}
+#titular p{margin-top:12px}
 
 @media(max-width:1279px){ /* as mensagens deixam de caber dentro das horas */
  .regua{display:none}

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Recaptio: atende o WhatsApp do seu negócio</title>
-<meta name="description" content="O Recaptio responde a quem escreve para o WhatsApp do seu negócio, marca na agenda e chama a equipa quando é preciso uma pessoa. Configure o seu em apenas alguns minutos e experimente já.">
+<title>Recaptio: agenda de marcações que responde no WhatsApp</title>
+<meta name="description" content="Agenda de marcações para pequenos negócios em Portugal. Responde no WhatsApp, marca o dia e a hora e chama a equipa quando é preciso. Experimente já com os seus serviços, sem registo.">
 <meta name="theme-color" content="#f7bd1f">
-<meta property="og:title" content="Recaptio: atende o WhatsApp do seu negócio">
+<meta property="og:title" content="Recaptio: agenda de marcações que responde no WhatsApp">
 <meta property="og:description" content="Responde a quem escreve, marca na agenda e chama a equipa quando é preciso uma pessoa. Experimente com os dados do seu negócio.">
 <meta property="og:url" content="https://recaptio.app/">
 <meta property="og:image" content="https://recaptio.app/partilha.jpg">
@@ -30,9 +30,9 @@
 <section class="porta">
 <img class="letreiro" src="volto-ja.webp" width="1800" height="553" alt="Letreiro escrito à mão: volto já.">
 <h1>Enquanto a porta diz isto, o Recaptio atende no WhatsApp.</h1>
-<div><p>Responde a quem escreve, marca o dia e a hora e chama a equipa quando é preciso uma pessoa. Em português e em inglês.</p>
+<div><p>O Recaptio é uma agenda de marcações com um assistente automático que responde no WhatsApp do seu negócio. Diz os preços, marca o dia e a hora e chama a equipa quando é preciso uma pessoa.</p>
 <p class="seguir"><a class="botao" href="configurar.html#inicial">Configurar o meu</a><a href="#ramos">Ver uma conversa</a></p>
-<p>É um assistente automático. Experimentar é grátis e não pede registo.</p></div>
+<p>Em português e em inglês. Custa <span data-preco="mes">29 €</span> por mês, sem IVA a somar, e pode sair quando quiser. Experimentar é grátis e não pede registo.</p></div>
 </section>
 
 <section class="semana" id="semana">
@@ -54,7 +54,47 @@
 <section class="ramos" id="ramos">
 <h2>Serve a quem recebe clientes pelo WhatsApp.</h2>
 <details name="ramo" data-ramo="oficina" open><summary><strong>Oficinas</strong><span>Marca a revisão e diz quanto custa.</span><em></em></summary>
-<div class="aberto"><p class="ficou" role="status">Toque nas respostas. O que ficar marcado aparece aqui.</p><div><div class="conversa" role="log" aria-label="Conversa de exemplo com uma oficina"></div><small>Demonstração. Nenhuma mensagem é enviada.</small></div></div></details>
+<div class="aberto"><p class="ficou" role="status">Toque nas respostas. O que ficar marcado aparece aqui.</p><div><div class="conversa" role="log" aria-label="Conversa de exemplo com uma oficina">
+<p class="msg">Oficina do Canto
+Olá! Sou o assistente automático de marcações.
+
+Que serviço quer marcar?</p>
+<p class="msg cliente">Revisão</p>
+<p class="msg">Para que dia quer marcar?</p>
+<p class="msg cliente">Terça-feira</p>
+<p class="msg">terça-feira
+Em que nome fica a marcação?
+Escreva o nome e envie.</p>
+<p class="msg cliente">Graça</p>
+<p class="msg">Escolheu:
+Revisão
+terça-feira
+Total: 120,00 €
+
+Horas disponíveis.</p>
+<p class="msg cliente">Às 14:30</p>
+<p class="msg">Veja se está tudo certo:
+
+Graça
+terça-feira
+Às 14:30, termina às 16:00
+Revisão com Rui
+Total: 120,00 €
+
+Ainda não ficou marcado.
+Toque em «Confirmar» para marcar.</p>
+<p class="msg cliente">Confirmar</p>
+<p class="msg">Marcação confirmada: Oficina do Canto.
+
+Graça
+terça-feira
+Às 14:30, termina às 16:00
+Revisão com Rui
+Total: 120,00 €
+
+Para mudar ou desmarcar, toque num dos botões aqui em baixo.
+Pode fazê-lo até 12 horas antes.</p>
+</div><small>Demonstração. Nenhuma mensagem é enviada.</small></div></div></details>
 <details name="ramo" data-ramo="clinica"><summary><strong>Clínicas</strong><span>Marca a consulta e diz com quem é. Fale connosco antes de começar.</span><em></em></summary>
 <div class="aberto"><p class="ficou" role="status">Toque nas respostas. O que ficar marcado aparece aqui.</p><div><div class="conversa" role="log" aria-label="Conversa de exemplo com uma clínica"></div><small>Demonstração. Nenhuma mensagem é enviada.</small></div></div></details>
 <details name="ramo" data-ramo="conducao"><summary><strong>Escolas de condução</strong><span>Marca a aula com o instrutor que estiver livre.</span><em></em></summary>
@@ -68,6 +108,7 @@
 <details name="ramo" data-ramo="cabeleireiro"><summary><strong>Cabeleireiros</strong><span>Marca o corte enquanto a tesoura trabalha.</span><em></em></summary>
 <div class="aberto"><p class="ficou" role="status">Toque nas respostas. O que ficar marcado aparece aqui.</p><div><div class="conversa" role="log" aria-label="Conversa de exemplo com um cabeleireiro"></div><small>Demonstração. Nenhuma mensagem é enviada.</small></div></div></details>
 <p class="fim">Trabalha noutra área? <a href="configurar.html#inicial">Escreva os seus serviços e veja a conversa com eles.</a></p>
+<p class="convite"><strong>Não quer escrever?</strong> Mande-nos a tabela de preços, mesmo numa fotografia, sem nomes de clientes. Se trabalha com hora marcada, em dois dias úteis recebe a imagem da conversa com os seus preços. É grátis. <span><a data-tabela="whatsapp" href="#contacto">Enviar por WhatsApp</a> <a data-tabela="email" href="#contacto">Enviar por e-mail</a></span></p>
 </section>
 
 <section class="sozinho" id="configurar">
@@ -95,13 +136,13 @@
 <div>
 <h3>Inicial</h3>
 <p class="preco-grande"><b data-preco="mes">29 €</b> por mês</p>
-<p>Chega se cada serviço tem um só preço e a equipa tem toda o mesmo horário. Configura o Recaptio neste site e experimenta logo, grátis e sem dar um cartão. Quando quiser receber clientes, ligamos o WhatsApp consigo.</p>
+<p>Chega se cada serviço tem um só preço e a equipa tem toda o mesmo horário. Configura o Recaptio neste site e experimenta logo, grátis e sem dar um cartão. Quando quiser receber clientes, ligamos consigo o telefone fixo da loja ou um número novo: o WhatsApp que já usa fica como está.</p>
 <p class="seguir"><a class="botao claro" href="configurar.html#inicial">Configurar o meu</a></p>
 </div>
 <div class="plus">
 <h3>Plus</h3>
 <p class="preco-grande"><b data-preco="plus">199 €</b> uma vez, e depois <b data-preco="mes">29 €</b> por mês</p>
-<p>O corte tem um preço para cabelo curto e outro para comprido? Vende pacotes? Cada pessoa tem o seu horário? É para isso o Plus. Mande-nos a tabela de preços e a configuração fica pronta em cinco dias úteis, com as suas regras. Passamos para a agenda as marcações que já tem, ensinamos a equipa e corrigimos consigo o que for preciso no primeiro mês.</p>
+<p>O corte tem um preço para cabelo curto e outro para comprido? Vende pacotes? Cada pessoa tem o seu horário? É para isso o Plus. Mande-nos a tabela de preços e a configuração fica pronta em dez dias úteis, com as suas regras. Passamos para a agenda as marcações que já tem, ensinamos a equipa e corrigimos consigo o que for preciso no primeiro mês.</p>
 <p class="seguir"><a class="botao" href="configurar.html#plus">Pedir o Plus</a></p>
 </div>
 <table role="table">
@@ -114,18 +155,18 @@
 <tr role="row"><th role="rowheader" scope="row">Elevadores, salas e cadeiras</th><td role="cell">Conta com um lugar para cada pessoa.</td><td role="cell">Os que tem mesmo. Com um só elevador, nunca marca dois carros para a mesma hora.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Regras das marcações</th><td role="cell">As nossas: sem pausa entre clientes, mudar até 12 horas antes, marcar para os próximos 30 dias.</td><td role="cell">As suas: a pausa entre clientes, o prazo para mudar e com quantos dias de avanço se marca.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Mudar preços, serviços e horário</th><td role="cell">Muda você, no painel, quando quiser.</td><td role="cell">Peça e mudamos nós em três dias úteis, até duas vezes por mês, sem pagar mais. Fechar um dia ou dar folga faz você, no painel.</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Configuração</th><td role="cell">Faz você, neste site, em alguns minutos.</td><td role="cell">Fazemos nós, em cinco dias úteis. Mande a tabela de preços, mesmo numa fotografia.</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Marcações que já tem</th><td role="cell">Escreve-as você na agenda.</td><td role="cell">Lê-nos a lista ao telefone e escrevemos nós, até 100, depois de assinado o acordo de dados.</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Ensinar a equipa</th><td role="cell">Página de ajuda no painel.</td><td role="cell">30 minutos por vídeo, com a sua equipa.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Configuração</th><td role="cell">Faz você, neste site, em alguns minutos.</td><td role="cell">Fazemos nós, em dez dias úteis. Mande a tabela de preços, mesmo numa fotografia.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Marcações que já tem</th><td role="cell">Escreve-as você na agenda.</td><td role="cell">Mande-nos a lista por mensagem, só com os primeiros nomes, e escrevemos nós, até 100, depois de assinado o acordo de dados.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Ensinar a equipa</th><td role="cell">Página de ajuda no painel.</td><td role="cell">Um vídeo curto, feito no seu painel, para a equipa ver as vezes que quiser. Às dúvidas respondemos por escrito.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Letreiro para a loja</th><td role="cell">Não tem.</td><td role="cell">Com um código que abre o seu WhatsApp, pronto a imprimir.</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Primeiro mês</th><td role="cell">Escreva-nos quando precisar.</td><td role="cell">Falamos consigo ao fim de uma semana e de um mês, e corrigimos o que for preciso.</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Primeiro mês</th><td role="cell">Escreva-nos quando precisar.</td><td role="cell">Escrevemos-lhe ao fim de uma semana e de um mês, e corrigimos o que for preciso.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Preço</th><td role="cell"><b data-preco="mes">29 €</b> por mês</td><td role="cell"><b data-preco="plus">199 €</b> uma vez, e depois <b data-preco="mes">29 €</b> por mês</td></tr>
 </tbody>
 </table>
 <p class="seguir fecho"><a class="botao" href="configurar.html#plus">Pedir o Plus</a><a class="botao claro" href="configurar.html#inicial">Configurar o meu</a></p>
-<p class="nota">Nas duas versões, o cliente escolhe entre nove serviços, no máximo. As duas respondem a qualquer hora, em português e em inglês, com a mesma fila e a mesma agenda, os mesmos avisos no telemóvel e a mesma ajuda para ligar o WhatsApp. No Plus, os preços, os serviços e o horário deixam de se mudar no painel: quem os muda somos nós, quando pedir, até dez alterações de cada vez.</p>
-<p class="nota">Tem um restaurante, uma florista ou uma loja? O Recaptio recebe os pedidos e não marca horas. O Plus dá-lhe a configuração, a aula à equipa, o letreiro, o acompanhamento do primeiro mês e as mudanças que pedir. As outras linhas são para quem marca horas.</p>
-<p class="nota">Enviar um pedido não custa nada nem o obriga a comprar. Estes preços são finais, sem IVA a somar, e valem para a equipa toda. À parte, a Meta só cobra as respostas do WhatsApp que passarem de mil por mês. Fica tudo combinado por escrito antes de começar.</p>
+<p class="nota">Nas duas versões, o cliente escolhe entre nove serviços, no máximo. As duas respondem a qualquer hora, em português e em inglês, com a mesma fila e a mesma agenda, os mesmos avisos no telemóvel e a mesma ajuda, por escrito, para ligar o WhatsApp. No Plus, os preços, os serviços e o horário deixam de se mudar no painel: quem os muda somos nós, quando pedir, até dez alterações de cada vez.</p>
+<p class="nota">Tem um restaurante, uma florista ou uma loja? O Recaptio recebe os pedidos e não marca horas. O Plus dá-lhe a configuração, o vídeo para a equipa, o letreiro, o acompanhamento do primeiro mês e as mudanças que pedir. As outras linhas são para quem marca horas.</p>
+<p class="nota">Enviar um pedido não custa nada nem obriga a comprar. Estes preços são finais, sem IVA a somar, e valem para a equipa toda, até oito pessoas no Inicial. Não há prazo mínimo: para sair, basta escrever-nos, e não cobramos o mês seguinte. À parte, a Meta só cobra as respostas do WhatsApp que passarem de mil por mês. Fica tudo combinado por escrito antes de começar.</p>
 </section>
 
 <section class="perguntas" id="perguntas">
@@ -141,8 +182,8 @@
 <div><dt>O cliente pode mudar ou desmarcar?</dt><dd>Pode mudar ou desmarcar o que marcou no WhatsApp, até 12 horas antes. No Plus, o prazo é o que escolher. Depois disso, e nas marcações escritas à mão na agenda, o pedido vai para a equipa.</dd></div>
 <div data-se="pagar" hidden><dt>Como se paga?</dt><dd data-formas></dd></div>
 <div><dt>Posso usar o número que já tenho no WhatsApp?</dt><dd>Pode, mas primeiro apaga-se a conta desse número na aplicação, e as conversas antigas perdem-se. O mais simples é o telefone fixo da loja ou um número novo: assim, o WhatsApp que já usa fica como está. Escolhemos consigo.</dd></div>
-<div><dt>O WhatsApp cobra alguma coisa?</dt><dd>A Meta, dona do WhatsApp, oferece mil respostas por mês a cada número e cobra as seguintes. Paga-as o negócio, diretamente à Meta. Sem um cartão na conta da Meta, as respostas param ao fim das mil.</dd></div>
-<div><dt>O que é que ainda não faz?</dt><dd>Não envia lembretes. Não conta aulas ou sessões pagas de uma vez. Não ouve áudios nem vê fotografias: chama a equipa, que só vê que chegaram. E o WhatsApp só deixa a equipa responder até 24 horas depois da última mensagem do cliente.</dd></div>
+<div><dt>O WhatsApp cobra alguma coisa?</dt><dd>A Meta, dona do WhatsApp, oferece mil respostas por mês a cada número e cobra as seguintes. Paga-as o negócio, diretamente à Meta, que lhe pede um cartão e pode pedi-lo logo ao ligar o número.</dd></div>
+<div><dt>O que é que ainda não faz?</dt><dd>Não envia lembretes. Não passa faturas nem faz folhas de obra. Não conta aulas ou sessões pagas de uma vez. Não ouve áudios nem vê fotografias: chama a equipa, que só vê que chegaram. E o WhatsApp só deixa a equipa responder até 24 horas depois da última mensagem do cliente.</dd></div>
 <div><dt>E se eu quiser deixar o Recaptio?</dt><dd>Pode guardar uma cópia dos clientes, das marcações e das conversas, num ficheiro que abre no Excel. Depois apagamos tudo, menos as faturas, que a lei manda guardar. As cópias de segurança desaparecem em 30 dias, no máximo.</dd></div>
 <div><dt>O que acontece ao que escrevo na configuração?</dt><dd>Fica no seu navegador até decidir avançar. Só então o recebemos.</dd></div>
 <div><dt>Como sei que é mesmo o Recaptio?</dt><dd>O nosso site é recaptio.app e o painel abre em painel.recaptio.app. Se alguém lhe escrever em nosso nome e tiver dúvidas, fale connosco pelos contactos no fim desta página. Não dê a palavra-passe do painel a ninguém, nem a nós.</dd></div>
@@ -155,7 +196,7 @@
 <p class="contactos"><span id="whatsapp">WhatsApp: +351915864119</span><span id="email">E-mail: mike@recaptio.app</span></p></div>
 </section>
 </main>
-<footer class="rodape"><span>Recaptio, em fase de teste em Portugal. Negócios e conversas de exemplo.</span><a href="legal.html#privacidade">Privacidade</a><a href="legal.html#termos">Termos</a></footer>
+<footer class="rodape"><span>Recaptio, em fase de teste em Portugal. Negócios e conversas de exemplo.</span><a href="legal.html#quem-somos">Quem somos</a><a href="legal.html#privacidade">Privacidade</a><a href="legal.html#termos">Termos</a></footer>
 <script src="contacto.js"></script><script src="demo.js"></script>
 </body>
 </html>
